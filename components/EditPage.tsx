@@ -21,6 +21,7 @@ type editPageProps = {
   lang: string;
   errors: _;
   path: Paths;
+  drop_files: string;
 };
 const colorMap: Record<string, string> = {
   "jpg-to-pdf": "#f1c40f",
@@ -52,6 +53,7 @@ const EditPage = ({
   lang,
   errors,
   path,
+  drop_files,
 }: editPageProps) => {
   // state variables
   const errorCode = useSelector(
@@ -87,6 +89,7 @@ const EditPage = ({
           errors={errors}
           edit_page={edit_page}
           path={path}
+          drop_files={drop_files}
         />
         <ErrorElement cta={edit_page.cta} lang={lang} />
         <AddMoreButton

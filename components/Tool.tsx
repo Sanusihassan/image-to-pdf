@@ -195,6 +195,7 @@ const Tool: React.FC<ToolProps> = ({
           lang={lang}
           errors={errors}
           path={path}
+          drop_files={tools.drop_files}
         />
         <DownloadFile lang={lang} downloadFile={downloadFile} path={path} />
       </div>

@@ -32,6 +32,7 @@ type FileProps = {
   fileDetailProps: [string, string, string];
   path: Paths;
   pdfToGifFileCard: edit_page["pdfToGifFileCard"];
+  drop_files: string;
 };
 
 type ValidationResult = string | "";
@@ -104,6 +105,7 @@ const Files = ({
   fileDetailProps,
   path,
   pdfToGifFileCard,
+  drop_files,
 }: FileProps) => {
   const { files, setFiles } = useFileStore();
   const dispatch = useDispatch();
@@ -153,7 +155,7 @@ const Files = ({
     }
   };
 
-  useDropzone({
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     accept: getAcceptFromPath(path), // Dynamic based on path
     noClick: files.length > 0,
@@ -181,7 +183,9 @@ const Files = ({
   }
 
   return (
-    <>
+    <div {...getRootProps()} style={{ position: "relative" }}>
+      <input {...getInputProps()} />
+      {isDragActive && <div className="overlay display-4">{drop_files}</div>}
       <DragDropContext onDragEnd={handleDragEnd}>
         <Droppable droppableId="imageUrls" direction="horizontal">
           {(provided, snapshot) => (
@@ -242,7 +246,7 @@ const Files = ({
           )}
         </Droppable>
       </DragDropContext>
-    </>
+    </div>
   );
 };
 

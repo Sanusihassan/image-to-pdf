@@ -10,6 +10,7 @@ type propTypes = {
   errors: _;
   edit_page: edit_page;
   path: Paths;
+  drop_files: string;
 };
 
 const DisplayFile = ({
@@ -20,6 +21,7 @@ const DisplayFile = ({
   errors,
   edit_page,
   path,
+  drop_files,
 }: propTypes) => {
   const [toolTipSizes, setToolTipSizes] = useState<string[]>([]);
 
@@ -34,6 +36,7 @@ const DisplayFile = ({
         fileDetailProps={[pages, page, lang]}
         path={path}
         pdfToGifFileCard={edit_page.pdfToGifFileCard}
+        drop_files={drop_files}
       />
     </>
   );
