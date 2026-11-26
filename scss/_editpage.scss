@@ -231,7 +231,8 @@
     .option-title {
       @each $key, $color in $color-map {
         &.#{$key} {
-          color: darken($color, 10%);
+          // light themes need more darkening to be readable on white
+          color: if(index($light-themes, $key), darken($color, 25%), darken($color, 10%));
         }
       }
     }

@@ -2,11 +2,11 @@ import { useEffect, useMemo, useState } from "react";
 import { type Action, type Dispatch } from "@reduxjs/toolkit";
 import type { errors as _, Paths } from "./content";
 import { resetErrorMessage, setField } from "./store";
-import * as pdfjs from "pdfjs-dist";
-import {
-  type PDFDocumentProxy,
-  type PageViewport,
-  type RenderTask,
+import type {
+  PDFDocumentProxy,
+  PDFPageProxy,
+  PageViewport,
+  RenderTask,
 } from "pdfjs-dist";
 import { toast, type Id } from "react-toastify";
 
@@ -14,10 +14,31 @@ import Cookies from "js-cookie";
 import type { Accept } from "react-dropzone";
 import { renderQueue } from "./RenderQueue";
 
-// @ts-ignore
-const pdfjsWorker = await import("pdfjs-dist/build/pdf.worker.min.mjs");
-// pdfjs.GlobalWorkerOptions = pdfjs.GlobalWorkerOptions || {};
-// pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
+// pdf.js is large, so it loads on demand (and is preloaded while the page is idle)
+// instead of shipping with the tool's first bundle. It runs in a real worker,
+// shared by all documents, so rendering stays off the main thread.
+let pdfjsPromise: Promise<typeof import("pdfjs-dist")> | null = null;
+export function loadPdfjs() {
+  if (!pdfjsPromise) {
+    pdfjsPromise = import("pdfjs-dist").then((pdfjs) => {
+      const workerUrl = new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url);
+      pdfjs.GlobalWorkerOptions.workerSrc = workerUrl.toString();
+      try {
+        pdfjs.GlobalWorkerOptions.workerPort = new Worker(workerUrl, { type: "module" });
+      } catch {
+        // falls back to workerSrc
+      }
+      return pdfjs;
+    });
+  }
+  return pdfjsPromise;
+}
+
+export function preloadPdfjs() {
+  const run = () => void loadPdfjs();
+  if ("requestIdleCallback" in window) requestIdleCallback(run, { timeout: 4000 });
+  else setTimeout(run, 2000);
+}
 
 export function useLoadedImage(src: string): HTMLImageElement | null {
   const [loadedImage, setLoadedImage] = useState<HTMLImageElement | null>(null);
@@ -94,6 +115,7 @@ export const getFileDetailsTooltipContent = async (
           };
         });
       } else if (file.type === "application/pdf") {
+        const pdfjs = await loadPdfjs();
         const url = URL.createObjectURL(file);
         const pdf = await pdfjs.getDocument(url).promise;
 
@@ -139,19 +161,14 @@ interface PDFFile extends Blob {
 }
 
 export async function calculatePages(file: PDFFile): Promise<number> {
-  const reader = new FileReader();
-  reader.readAsArrayBuffer(file);
-  return new Promise<number>((resolve, reject) => {
-    reader.onload = async (event) => {
-      try {
-        const typedArray = new Uint8Array(event.target?.result as ArrayBuffer);
-        const pdf = await pdfjs.getDocument(typedArray).promise;
-        resolve(pdf.numPages);
-      } catch (error) {
-        reject(error);
-      }
-    };
-  });
+  const pdfjs = await loadPdfjs();
+  const data = await file.arrayBuffer();
+  const pdf = await pdfjs.getDocument({ data }).promise;
+  try {
+    return pdf.numPages;
+  } finally {
+    void pdf.destroy();
+  }
 }
 
 // Conservative caps. Chrome allows more; Safari/iOS allows much less.
@@ -181,7 +198,7 @@ function fitScale(
 }
 
 async function renderPageToDataUrl(
-  page: pdfjs.PDFPageProxy,
+  page: PDFPageProxy,
   requestedScale: number,
   maxDimension?: number
 ): Promise<string> {
@@ -255,6 +272,7 @@ export async function getFirstPageAsImage(
     }
 
     let pdf: PDFDocumentProxy | null = null;
+    const pdfjs = await loadPdfjs();
 
     try {
       const loadingTask = pdfjs.getDocument({
@@ -328,6 +346,7 @@ export async function getNthPageAsImage(
     }
 
     let pdf: PDFDocumentProxy | null = null;
+    const pdfjs = await loadPdfjs();
 
     try {
       const loadingTask = pdfjs.getDocument({

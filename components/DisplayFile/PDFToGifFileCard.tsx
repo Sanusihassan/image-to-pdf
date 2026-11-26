@@ -10,9 +10,9 @@ import {
 import { useDispatch, useSelector } from "react-redux";
 import { Tooltip } from "react-tooltip";
 import { Eye, EyeOff, GripVertical, Trash2 } from "lucide-react";
-import * as pdfjs from "pdfjs-dist";
 import type { PDFDocumentProxy, PageViewport, RenderTask } from "pdfjs-dist";
 import { useFileStore } from "../../src/file-store";
+import { loadPdfjs } from "../../src/utils";
 import {
   setField,
   setPdfToGifFileData,
@@ -47,6 +47,7 @@ async function getAllPagesAsImages(
   const pages: GifPage[] = [];
 
   try {
+    const pdfjs = await loadPdfjs();
     const loadingTask = pdfjs.getDocument({
       url: fileUrl,
       password: password || undefined,

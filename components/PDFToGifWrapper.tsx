@@ -145,6 +145,7 @@ export const PDFToGifWrapper = ({
                 {content.select_file}
               </label>
               <Select<FileOption>
+                instanceId="pdf-to-gif-file"
                 options={fileOptions}
                 value={selectedOption}
                 onChange={(option) => {

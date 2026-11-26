@@ -83,7 +83,8 @@ export const PremiumToast: React.FC<PremiumToastProps> = ({
             inline-block text-center no-underline"
           style={
             {
-              backgroundColor: `var(--${theme})`,
+              // darkened so the small white text stays readable on light themes
+              backgroundColor: `color-mix(in srgb, var(--${theme}) 55%, black)`,
               "--tw-ring-color": `var(--${theme})`,
             } as React.CSSProperties
           }

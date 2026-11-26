@@ -170,6 +170,7 @@ export const PDFToGifOptions = ({
           {content.fit_mode}
         </h3>
         <Select<FitOption>
+          instanceId="pdf-to-gif-fit"
           options={fitOptions}
           value={selectedFit}
           onChange={(option) => {

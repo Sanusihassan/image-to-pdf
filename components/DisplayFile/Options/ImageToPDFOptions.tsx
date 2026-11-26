@@ -188,6 +188,7 @@ export const ImageToPDFOptions = ({
           {content.page_size}
         </h3>
         <Select<PageSizeOption>
+          instanceId="image-to-pdf-page-size"
           options={PAGE_SIZES}
           value={selectedPageSize}
           onChange={(option) => {

@@ -1,5 +1,6 @@
 ---
 // src/pages/[lang]/[tool].astro
+import EarlyDrop from "../../../components/EarlyDrop.astro";
 import BaseLayout from "../../partials/BaseLayout.astro";
 import { ToolWrapper } from "../../../components/ToolWrapper";
 import ToolContent from "../../../components/ToolContent.astro";
@@ -185,6 +186,7 @@ const seoConfig = {
       href={`https://www.pdfequips.com/${lang}${item.to}`}
     />
   </Fragment>
+  <EarlyDrop dropText={tools.drop_files} loadingText={edit_page.loader_text} />
   <ToolWrapper
     client:load
     tools={tools}

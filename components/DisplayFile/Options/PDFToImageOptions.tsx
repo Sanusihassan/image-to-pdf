@@ -279,6 +279,7 @@ export const PDFToImageOptions = ({
             {content.image_quality}
           </h3>
           <Select<QualityOption>
+            instanceId="pdf-to-image-quality"
             options={qualityOptions}
             value={selectedQuality}
             onChange={(option) => {

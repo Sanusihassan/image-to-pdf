@@ -84,6 +84,7 @@ export const ImageOptions = ({
         <InformationCircleIcon className="icon" /> {content.info}
       </Alert>
       <Select
+        instanceId="image-format"
         options={imageFormats}
         // @ts-ignore
         styles={customStyles as unknown as ImageFormatOption}
