@@ -109,6 +109,7 @@
     flex: 1 0 25%;
     grid-template-rows: 7% 85% 13%;
     align-self: flex-start;
+    z-index: 1 !important;
     .input-wrapper {
       @include extend("mb-3");
       .label {
@@ -232,7 +233,11 @@
       @each $key, $color in $color-map {
         &.#{$key} {
           // light themes need more darkening to be readable on white
-          color: if(index($light-themes, $key), darken($color, 25%), darken($color, 10%));
+          color: if(
+            index($light-themes, $key),
+            darken($color, 25%),
+            darken($color, 10%)
+          );
         }
       }
     }
