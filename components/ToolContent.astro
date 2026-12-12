@@ -24,12 +24,13 @@ const faq = lang ? faqs[lang] : undefined;
 const faqItems = faq?.items[to];
 ---
 
+<!-- video first: most visitors watch rather than read -->
+<ToolVideo to={to} lang={lang ?? "en"} />
 <div class="container">
   <Features features={features} tool={to as toType} />
 </div>
 <div class="container">
   <HowTo howTo={howTo} alt={seoTitle} imgSrc={to.replace("/", "")} />
 </div>
-<ToolVideo to={to} lang={lang ?? "en"} />
 <ToolGuide to={to} lang={lang ?? "en"} />
 {faq && faqItems && <Faq title={faq.title} items={faqItems} />}
