@@ -32,6 +32,7 @@ type FileProps = {
   fileDetailProps: [string, string, string];
   path: Paths;
   pdfToGifFileCard: edit_page["pdfToGifFileCard"];
+  cropContent?: edit_page["cropContent"];
   drop_files: string;
 };
 
@@ -105,6 +106,7 @@ const Files = ({
   fileDetailProps,
   path,
   pdfToGifFileCard,
+  cropContent,
   drop_files,
 }: FileProps) => {
   const { files, setFiles } = useFileStore();
@@ -235,6 +237,7 @@ const Files = ({
                           fileDetailProps={fileDetailProps}
                           file={file}
                           loader_text={loader_text}
+                          cropContent={path.endsWith("to-pdf") ? cropContent : undefined}
                         />
                       )}
                     </div>

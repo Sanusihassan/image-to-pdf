@@ -1,10 +1,11 @@
 import { RefreshIcon, TrashIcon } from "@heroicons/react/solid";
-import { Eye, EyeOff, LockKeyholeOpen } from "lucide-react";
+import { Crop, Eye, EyeOff, LockKeyholeOpen } from "lucide-react";
 import type { errors as _ } from "../../src/content";
 
 import { useDispatch, useSelector } from "react-redux";
 import { useFileStore } from "../../src/file-store";
 import { sanitizeKey } from "../../src/utils";
+import { cropKey, rotateRect90 } from "../../src/cropUtils";
 import { setField, type ToolState } from "../../src/store";
 import type { SetStateAction, Dispatch } from "react";
 import { useState } from "react";
@@ -14,6 +15,10 @@ export type ActionProps = {
   fileName: string;
   setPassword?: Dispatch<SetStateAction<string>>;
   needsPassword?: boolean;
+  /** shown for images that can be cropped */
+  onCrop?: () => void;
+  cropLabel?: string;
+  cropped?: boolean;
 };
 
 export const ActionDiv = ({
@@ -21,6 +26,9 @@ export const ActionDiv = ({
   fileName,
   setPassword,
   needsPassword,
+  onCrop,
+  cropLabel,
+  cropped,
 }: ActionProps) => {
   const { files, setFiles } = useFileStore();
   const dispatch = useDispatch();
@@ -29,10 +37,15 @@ export const ActionDiv = ({
   const rotations = useSelector(
     (state: { tool: ToolState }) => state.tool.rotations
   );
+  const crops = useSelector((state: { tool: ToolState }) => state.tool.crops);
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     const newFiles = files.filter((file) => file.name !== fileName);
     setFiles(newFiles);
+    const ck = cropKey(fileName, sanitizeKey);
+    if (crops.some((c) => c.k === ck)) {
+      dispatch(setField({ crops: crops.filter((c) => c.k !== ck) }));
+    }
   };
 
   const handleRotate = () => {
@@ -49,6 +62,19 @@ export const ActionDiv = ({
         ],
       })
     );
+    // keep the crop on the same part of the picture
+    const ck = cropKey(fileName, sanitizeKey);
+    const crop = crops.find((c) => c.k === ck);
+    if (crop) {
+      dispatch(
+        setField({
+          crops: [
+            ...crops.filter((c) => c.k !== ck),
+            { k: ck, ...rotateRect90(crop) },
+          ],
+        })
+      );
+    }
   };
 
   const handlePasswordSubmit = (e: React.FormEvent) => {
@@ -76,6 +102,17 @@ export const ActionDiv = ({
         <button className="btn btn-light" onClick={(e) => handleClick(e)}>
           <TrashIcon className="icon hero-icon" />
         </button>
+        {onCrop && (
+          <button
+            className={`btn btn-light${cropped ? " active" : ""}`}
+            onClick={onCrop}
+            aria-label={cropLabel}
+            title={cropLabel}
+            aria-pressed={cropped}
+          >
+            <Crop className="hero-icon" size={18} />
+          </button>
+        )}
         <button className="btn btn-light" onClick={handleRotate}>
           <RefreshIcon className="hero-icon" />
         </button>

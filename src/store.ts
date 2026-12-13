@@ -62,11 +62,21 @@ export type pageSizeType =
   | "legalpaper"
   | "tabloidpaper";
 
+export interface CropRect {
+  k: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
 export interface ImageToPDFSettings {
   pageOrientation: "portrait" | "landscape";
   pageSize: pageSizeType;
   margins: "none" | "small" | "medium" | "large";
   mergeAll: boolean;
+  /** only sent with the request; the editable copy lives in ToolState.crops */
+  crops?: CropRect[];
 }
 
 export interface PDFToImageSettings {
@@ -96,6 +106,8 @@ export interface ToolState {
   fileName: string;
   limitationMsg: string;
   rotations: { k: string; r: number }[];
+  /** Image crops, as fractions (0-1) of the rotated image */
+  crops: CropRect[];
   passwords: { k: string; p: string }[];
   subscriptionStatus: boolean | null;
   isAdBlocked: boolean;
@@ -116,6 +128,7 @@ const initialState: ToolState = {
   fileName: "",
   limitationMsg: "",
   rotations: [],
+  crops: [],
   passwords: [],
   subscriptionStatus: null,
   isAdBlocked: false,

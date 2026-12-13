@@ -833,6 +833,18 @@ export const edit_page: _edit_page = {
     }
   },
   cta: "Voir les offres",
+  cropContent: {
+    crop: "Rogner",
+    title: "Rogner l'image",
+    trim: "Supprimer les bordures",
+    reset: "Réinitialiser",
+    cancel: "Annuler",
+    apply: "Appliquer",
+    apply_all: "Appliquer à toutes les images",
+    premium_hint: "Appliquer un même recadrage à toutes les images est une fonction premium.",
+    no_border: "Aucune bordure à supprimer.",
+    view_plans: "Voir les offres",
+  },
   imageToPDFOptionsContent: {
     page_orientation: "Orientation de la page",
     portrait: "Portrait",

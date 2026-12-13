@@ -480,6 +480,18 @@ export const edit_page: _edit_page = {
     }
   },
   cta: "Ver Planes",
+  cropContent: {
+    crop: "Recortar",
+    title: "Recortar imagen",
+    trim: "Quitar bordes",
+    reset: "Restablecer",
+    cancel: "Cancelar",
+    apply: "Aplicar",
+    apply_all: "Aplicar a todas las imágenes",
+    premium_hint: "Aplicar un recorte a todas las imágenes es una función premium.",
+    no_border: "No se encontraron bordes para quitar.",
+    view_plans: "Ver planes",
+  },
   imageToPDFOptionsContent: {
     page_orientation: "Orientación de página",
     portrait: "Vertical",

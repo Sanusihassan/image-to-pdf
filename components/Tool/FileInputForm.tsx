@@ -65,13 +65,15 @@ export const FileInputForm: React.FC<FileInputFormProps> = ({
     (state: { tool: ToolState }) => state.tool.pdfToImageSettings,
   );
 
+  const crops = useSelector((state: { tool: ToolState }) => state.tool.crops);
+
   const pdfToGifRecord = useSelector(
     (state: { tool: ToolState }) => state.tool.pdfToGifRecord,
   );
 
   let options: OptionsType;
   if (path.endsWith("to-pdf")) {
-    options = imageToPDFSettings;
+    options = crops.length ? { ...imageToPDFSettings, crops } : imageToPDFSettings;
   } else if (path.startsWith("pdf-to") && path !== "pdf-to-gif") {
     options = pdfToImageSettings;
   } else if (path === "pdf-to-gif") {

@@ -824,6 +824,18 @@ export const edit_page: _edit_page = {
     }
   },
   cta: "查看套餐",
+  cropContent: {
+    crop: "裁剪",
+    title: "裁剪图片",
+    trim: "去除边框",
+    reset: "重置",
+    cancel: "取消",
+    apply: "应用",
+    apply_all: "应用到所有图片",
+    premium_hint: "将同一裁剪应用到所有图片是高级功能。",
+    no_border: "未找到可去除的边框。",
+    view_plans: "查看方案",
+  },
   imageToPDFOptionsContent: {
     page_orientation: "页面方向",
     portrait: "纵向",

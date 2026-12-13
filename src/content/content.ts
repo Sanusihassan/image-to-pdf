@@ -525,6 +525,18 @@ export const edit_page = {
     }
   },
   cta: "View Plans",
+  cropContent: {
+    crop: "Crop",
+    title: "Crop image",
+    trim: "Trim borders",
+    reset: "Reset",
+    cancel: "Cancel",
+    apply: "Apply",
+    apply_all: "Apply to all images",
+    premium_hint: "Applying one crop to all images is a premium feature.",
+    no_border: "No borders found to trim.",
+    view_plans: "View plans",
+  },
   imageToPDFOptionsContent: {
     page_orientation: "Page Orientation",
     portrait: "Portrait",

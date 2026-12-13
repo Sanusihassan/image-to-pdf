@@ -822,6 +822,18 @@ export const edit_page: _edit_page = {
     }
   },
   cta: "योजनाएं देखें",
+  cropContent: {
+    crop: "क्रॉप",
+    title: "इमेज क्रॉप करें",
+    trim: "किनारे हटाएँ",
+    reset: "रीसेट",
+    cancel: "रद्द करें",
+    apply: "लागू करें",
+    apply_all: "सभी इमेज पर लागू करें",
+    premium_hint: "एक ही क्रॉप सभी इमेज पर लागू करना प्रीमियम फ़ीचर है।",
+    no_border: "हटाने के लिए कोई किनारा नहीं मिला।",
+    view_plans: "प्लान देखें",
+  },
   imageToPDFOptionsContent: {
     page_orientation: "पृष्ठ अभिविन्यास",
     portrait: "पोर्ट्रेट",

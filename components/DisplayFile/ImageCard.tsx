@@ -8,7 +8,16 @@ import {
   shortenFileName,
 } from "../../src/utils";
 import { Loader } from "./Loader";
-import type { errors } from "../../src/content";
+import type { edit_page, errors } from "../../src/content";
+import { useFileStore } from "../../src/file-store";
+import { CropModal } from "./CropModal";
+import {
+  CROPPABLE,
+  cropCanvas,
+  cropKey,
+  loadImage,
+  renderRotated,
+} from "../../src/cropUtils";
 import type { ToolState, ImageToPDFSettings } from "../../src/store";
 
 interface ImageCardProps {
@@ -19,6 +28,7 @@ interface ImageCardProps {
   file: File;
   fileDetailProps: [string, string, string];
   loader_text: string;
+  cropContent?: edit_page["cropContent"];
 }
 
 // Margin values in pixels for preview
@@ -57,6 +67,7 @@ const ImageCard: React.FC<ImageCardProps> = ({
   file,
   fileDetailProps,
   loader_text,
+  cropContent,
 }) => {
   const [showLoader, setShowLoader] = useState(true);
   const [showImg, setShowImg] = useState(false);
@@ -114,6 +125,39 @@ const ImageCard: React.FC<ImageCardProps> = ({
     return state.tool.rotations?.find((r) => r.k === sanitizedKey) || null;
   });
 
+  // ---- crop ----
+  const { files } = useFileStore();
+  const canCrop = !!cropContent && CROPPABLE.test(file.name);
+  const ownCropKey = useMemo(() => cropKey(file.name, sanitizeKey), [file.name]);
+  const crop = useSelector((state: { tool: ToolState }) =>
+    state.tool.crops?.find((c) => c.k === ownCropKey) || null
+  );
+  const allCropKeys = useMemo(
+    () => files.filter((f) => CROPPABLE.test(f.name)).map((f) => cropKey(f.name, sanitizeKey)),
+    [files]
+  );
+  const [cropOpen, setCropOpen] = useState(false);
+  // a small image of the cropped (and rotated) picture for the card
+  const [croppedUrl, setCroppedUrl] = useState("");
+  const [croppedRatio, setCroppedRatio] = useState<number | null>(null);
+  useEffect(() => {
+    if (!crop || !imageUrl) {
+      setCroppedUrl("");
+      setCroppedRatio(null);
+      return;
+    }
+    let alive = true;
+    loadImage(imageUrl).then((img) => {
+      if (!alive) return;
+      const out = cropCanvas(renderRotated(img, rotation?.r || 0, 800), crop);
+      setCroppedRatio(out.width / out.height);
+      setCroppedUrl(out.toDataURL("image/jpeg", 0.85));
+    });
+    return () => {
+      alive = false;
+    };
+  }, [crop, imageUrl, rotation]);
+
   // Calculate page preview styles based on settings
   const pagePreview = useMemo(() => {
     if (!settings) {
@@ -130,7 +174,11 @@ const ImageCard: React.FC<ImageCardProps> = ({
     // "Same as image": the page has the (rotated) image's own shape
     if (settings.pageSize === "fit") {
       const turned = rotation?.r === 90 || rotation?.r === 270;
-      const ratio = imgRatio ? (turned ? 1 / imgRatio : imgRatio) : 210 / 297;
+      const ratio = croppedRatio
+        ? croppedRatio
+        : imgRatio
+          ? turned ? 1 / imgRatio : imgRatio
+          : 210 / 297;
       return { aspectRatio: ratio, margin, isLandscape: ratio > 1, sizeLabel: "" };
     }
 
@@ -142,7 +190,7 @@ const ImageCard: React.FC<ImageCardProps> = ({
     const sizeLabel = settings.pageSize.replace("paper", "").toUpperCase();
 
     return { aspectRatio, margin, isLandscape, sizeLabel };
-  }, [settings, imgRatio, rotation]);
+  }, [settings, imgRatio, rotation, croppedRatio]);
 
   const imageTransform = useMemo(() => {
     if (!rotation) return undefined;
@@ -158,7 +206,23 @@ const ImageCard: React.FC<ImageCardProps> = ({
       data-tooltip-place="top"
       {...provided.dragHandleProps}
     >
-      <ActionDiv extension={extension} fileName={file.name} />
+      <ActionDiv
+        extension={extension}
+        fileName={file.name}
+        onCrop={canCrop ? () => setCropOpen(true) : undefined}
+        cropLabel={cropContent?.crop}
+        cropped={!!crop}
+      />
+      {cropOpen && cropContent && (
+        <CropModal
+          imageUrl={imageUrl}
+          rotation={rotation?.r || 0}
+          fileKey={ownCropKey}
+          allKeys={allCropKeys}
+          content={cropContent}
+          onClose={() => setCropOpen(false)}
+        />
+      )}
 
       {showLoader && <Loader loader_text={loader_text} />}
 
@@ -190,14 +254,14 @@ const ImageCard: React.FC<ImageCardProps> = ({
           <div className="image-container">
             <img
               className={`preview-image ${showImg ? "loaded" : ""}`}
-              src={imageUrl}
+              src={croppedUrl || imageUrl}
               alt={`Selected file ${index}`}
               draggable={false}
-              style={{ transform: imageTransform }}
+              style={{ transform: croppedUrl ? undefined : imageTransform }}
               onError={() => setShowImg(false)}
               onLoad={(e) => {
                 const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
-                if (w && h) setImgRatio(w / h);
+                if (w && h && !croppedUrl) setImgRatio(w / h);
                 setShowLoader(false);
                 setShowImg(true);
               }}

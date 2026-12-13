@@ -828,6 +828,18 @@ export const edit_page: _edit_page = {
     }
   },
   cta: "عرض الخطط",
+  cropContent: {
+    crop: "قص",
+    title: "قص الصورة",
+    trim: "إزالة الحواف",
+    reset: "إعادة تعيين",
+    cancel: "إلغاء",
+    apply: "تطبيق",
+    apply_all: "تطبيق على كل الصور",
+    premium_hint: "تطبيق القص نفسه على كل الصور ميزة مميزة.",
+    no_border: "لم يتم العثور على حواف لإزالتها.",
+    view_plans: "عرض الخطط",
+  },
   imageToPDFOptionsContent: {
     page_orientation: "اتجاه الصفحة",
     portrait: "عمودي",

@@ -36,6 +36,7 @@ const DisplayFile = ({
         fileDetailProps={[pages, page, lang]}
         path={path}
         pdfToGifFileCard={edit_page.pdfToGifFileCard}
+        cropContent={edit_page.cropContent}
         drop_files={drop_files}
       />
     </>
