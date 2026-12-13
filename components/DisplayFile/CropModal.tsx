@@ -216,6 +216,9 @@ export const CropModal: React.FC<CropModalProps> = ({
       if (res.error === "PREMIUM_REQUIRED") {
         setNote("");
         setUpsell(content.detect_premium);
+      } else if (res.error === "INSUFFICIENT_TOKENS") {
+        setNote("");
+        setUpsell(content.no_tokens);
       } else {
         setNote(content.detect_failed);
       }
@@ -223,7 +226,10 @@ export const CropModal: React.FC<CropModalProps> = ({
     }
     setMode("quad");
     setQuad(res.found ? res.corners : INSET_QUAD);
-    setNote(res.found ? "" : content.not_found);
+    const used = res.tokensCharged
+      ? content.tokens_used.replace("{n}", res.tokensCharged.toLocaleString())
+      : "";
+    setNote([res.found ? "" : content.not_found, used].filter(Boolean).join(" "));
   }, [isSubscribed, busy, content]);
 
   const applyAll = () => {

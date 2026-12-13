@@ -839,6 +839,8 @@ export const edit_page: _edit_page = {
     detect_premium: "दस्तावेज़ की अपने-आप पहचान प्रीमियम फ़ीचर है।",
     detect_failed: "पहचान विफल रही। कृपया फिर से कोशिश करें।",
     rect_mode: "आयताकार क्रॉप",
+    no_tokens: "दस्तावेज़ पहचानने के लिए आपके पास पर्याप्त AI टोकन नहीं हैं।",
+    tokens_used: "{n} AI टोकन इस्तेमाल हुए।",
   },
   imageToPDFOptionsContent: {
     page_orientation: "पृष्ठ अभिविन्यास",

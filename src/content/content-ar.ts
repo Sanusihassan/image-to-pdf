@@ -845,6 +845,8 @@ export const edit_page: _edit_page = {
     detect_premium: "الاكتشاف التلقائي للمستندات ميزة مميزة.",
     detect_failed: "فشل الاكتشاف. يرجى المحاولة مرة أخرى.",
     rect_mode: "قص مستطيل",
+    no_tokens: "ليس لديك رموز ذكاء اصطناعي كافية لاكتشاف المستند.",
+    tokens_used: "تم استخدام {n} من رموز الذكاء الاصطناعي.",
   },
   imageToPDFOptionsContent: {
     page_orientation: "اتجاه الصفحة",

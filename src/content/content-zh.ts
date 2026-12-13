@@ -841,6 +841,8 @@ export const edit_page: _edit_page = {
     detect_premium: "自动检测文档是高级功能。",
     detect_failed: "检测失败，请重试。",
     rect_mode: "矩形裁剪",
+    no_tokens: "您的 AI 令牌不足，无法检测文档。",
+    tokens_used: "已使用 {n} 个 AI 令牌。",
   },
   imageToPDFOptionsContent: {
     page_orientation: "页面方向",
