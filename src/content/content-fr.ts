@@ -14,7 +14,7 @@ export const tool: _tool = {
   JPG_to_PDF: {
     title: "Convertir JPG en PDF",
     seoTitle: "Convertir JPG en PDF - Convertisseur gratuit",
-    description: "Convertissez vos images JPG en PDF gratuitement et en ligne. Regroupez plusieurs photos JPEG dans un seul PDF, sans inscription ni filigrane.",
+    description: "Convertissez JPG en PDF gratuitement : rognez les images, supprimez les bordures, ajustez chaque page à l'image et fusionnez vos fichiers.",
     color: "#f1c40f",
     type: ".jpg",
     to: "/jpg-to-pdf",
@@ -37,7 +37,7 @@ export const tool: _tool = {
   PNG_to_PDF: {
     title: "PNG en PDF",
     seoTitle: "Convertir PNG en PDF - Convertisseur gratuit",
-    description: "Convertir des fichiers d'image PNG en documents PDF",
+    description: "Convertissez PNG en PDF gratuitement : rognez les images, supprimez les bordures, ajustez chaque page à l'image et fusionnez vos fichiers.",
     color: "#3498db",
     type: ".png",
     to: "/png-to-pdf",
@@ -106,7 +106,7 @@ export const tool: _tool = {
   BMP_to_PDF: {
     title: "BMP en PDF",
     seoTitle: "Convertir BMP en PDF - Convertisseur gratuit",
-    description: "Convertir des fichiers d'image BMP en documents PDF",
+    description: "Convertissez BMP en PDF gratuitement : rognez les images, supprimez les bordures, ajustez chaque page à l'image et fusionnez vos fichiers.",
     color: "#573b26",
     type: ".bmp",
     to: "/bmp-to-pdf",
@@ -152,7 +152,7 @@ export const tool: _tool = {
   WebP_to_PDF: {
     title: "WebP en PDF",
     seoTitle: "Convertir WebP en PDF - Convertisseur gratuit",
-    description: "Convertir des fichiers d'image WebP en documents PDF",
+    description: "Convertissez WebP en PDF gratuitement : rognez les images, supprimez les bordures, ajustez chaque page à l'image et fusionnez vos fichiers.",
     color: "#6fc21f",
     type: ".webp",
     to: "/webp-to-pdf",
@@ -382,7 +382,7 @@ export const tool: _tool = {
   Image_to_PDF: {
     title: "Image vers PDF",
     seoTitle: "Convertir des images en PDF - Convertisseur gratuit",
-    description: "Convertir des fichiers image (JPG, PNG, BMP, TIFF, GIF, SVG, WebP, HEIF) en documents PDF",
+    description: "Convertissez images et photos en PDF gratuitement : rognez, supprimez les bordures, redressez les photos de documents et ajustez les pages.",
     color: "#3498db",
     type: "image",
     to: "/image-to-pdf",

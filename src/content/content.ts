@@ -54,7 +54,7 @@ export const tool: Tool = {
   JPG_to_PDF: {
     title: "JPG to PDF",
     seoTitle: "Convert JPG to PDF Online - Free Converter",
-    description: "Convert JPG image files to PDF documents",
+    description: "Convert JPG to PDF online for free. Crop images, trim borders, fit each page to the image and merge several files into one PDF. No sign-up.",
     color: "#f1c40f",
     type: ".jpg",
     to: "/jpg-to-pdf",
@@ -77,7 +77,7 @@ export const tool: Tool = {
   PNG_to_PDF: {
     title: "PNG to PDF",
     seoTitle: "PNG to PDF Converter - Convert PNG to PDF Online Free",
-    description: "Convert PNG to PDF online for free. Combine one or more PNG images into a single PDF and set the page size, orientation and margins. No sign-up.",
+    description: "Convert PNG to PDF online for free. Crop images, trim borders, fit each page to the image and merge several files into one PDF. No sign-up.",
     color: "#3498db",
     type: ".png",
     to: "/png-to-pdf",
@@ -146,7 +146,7 @@ export const tool: Tool = {
   BMP_to_PDF: {
     title: "BMP to PDF",
     seoTitle: "BMP to PDF Converter - Convert BMP to PDF Online Free",
-    description: "Convert BMP to PDF online for free. Combine one or more BMP images into a single PDF and set the page size, orientation and margins. No sign-up.",
+    description: "Convert BMP to PDF online for free. Crop images, trim borders, fit each page to the image and merge several files into one PDF. No sign-up.",
     color: "#573b26",
     type: ".bmp",
     to: "/bmp-to-pdf",
@@ -192,7 +192,7 @@ export const tool: Tool = {
   WebP_to_PDF: {
     title: "WebP to PDF",
     seoTitle: "WebP to PDF Converter - Convert WebP to PDF Online Free",
-    description: "Convert WebP to PDF online for free. Combine one or more WebP images into a single PDF and set the page size, orientation and margins. No sign-up.",
+    description: "Convert WebP to PDF online for free. Crop images, trim borders, fit each page to the image and merge several files into one PDF. No sign-up.",
     color: "#6fc21f",
     type: ".webp",
     to: "/webp-to-pdf",
@@ -422,7 +422,7 @@ export const tool: Tool = {
   Image_to_PDF: {
     title: "Image to PDF",
     seoTitle: "Image to PDF Converter - Convert Photos to PDF Online Free",
-    description: "Convert images and photos to PDF online for free: JPG, PNG, BMP, TIFF, GIF, SVG, WebP and HEIC. Combine several images into one PDF. No sign-up.",
+    description: "Convert images and photos to PDF online for free. Crop, trim borders, straighten document photos and fit each page to the image. No sign-up.",
     color: "#3498db",
     type: "image",
     to: "/image-to-pdf",

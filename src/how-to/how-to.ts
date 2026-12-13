@@ -45,16 +45,26 @@ export const howToSchemas = {
             {
                 "@type": "HowToStep",
                 name: "Step 5",
-                text: "Click the 'Convert' button to start the JPG to PDF conversion process.",
+                text: "Optionally click the crop icon on an image to crop it or trim plain borders. Premium users can also auto-detect a document in a photo and straighten it.",
             },
             {
                 "@type": "HowToStep",
                 name: "Step 6",
-                text: "Wait for the conversion process to finish.",
+                text: "To avoid white margins, choose 'Same as image' under Page Size so each page takes the size of its image.",
             },
             {
                 "@type": "HowToStep",
                 name: "Step 7",
+                text: "Click the 'Convert' button to start the JPG to PDF conversion process.",
+            },
+            {
+                "@type": "HowToStep",
+                name: "Step 8",
+                text: "Wait for the conversion process to finish.",
+            },
+            {
+                "@type": "HowToStep",
+                name: "Step 9",
                 text: "Download the converted PDF document.",
             },
         ],
@@ -88,16 +98,26 @@ export const howToSchemas = {
             {
                 "@type": "HowToStep",
                 "name": "Step 5",
-                "text": "Click the 'Convert' button to start the PNG to PDF conversion process."
+                "text": "Optionally click the crop icon on an image to crop it or trim plain borders. Premium users can also auto-detect a document in a photo and straighten it."
             },
             {
                 "@type": "HowToStep",
                 "name": "Step 6",
-                "text": "Wait for the conversion process to finish."
+                "text": "To avoid white margins, choose 'Same as image' under Page Size so each page takes the size of its image."
             },
             {
                 "@type": "HowToStep",
                 "name": "Step 7",
+                "text": "Click the 'Convert' button to start the PNG to PDF conversion process."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Step 8",
+                "text": "Wait for the conversion process to finish."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Step 9",
                 "text": "Download the converted PDF document."
             }
         ]
@@ -122,6 +142,11 @@ export const howToSchemas = {
                 "@type": "HowToStep",
                 "name": "Adjust the page settings",
                 "text": "Optionally set the page orientation, page size and margins, and choose whether to merge all images into one PDF file."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Adjust the page settings",
+                "text": "To avoid white margins, choose 'Same as image' under Page Size so each page takes the size of its image."
             },
             {
                 "@type": "HowToStep",
@@ -164,16 +189,21 @@ export const howToSchemas = {
             {
                 "@type": "HowToStep",
                 "name": "Step 5",
-                "text": "Click the 'Convert' button to start the TIFF to PDF conversion process."
+                "text": "To avoid white margins, choose 'Same as image' under Page Size so each page takes the size of its image."
             },
             {
                 "@type": "HowToStep",
                 "name": "Step 6",
-                "text": "Wait for the conversion process to finish."
+                "text": "Click the 'Convert' button to start the TIFF to PDF conversion process."
             },
             {
                 "@type": "HowToStep",
                 "name": "Step 7",
+                "text": "Wait for the conversion process to finish."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Step 8",
                 "text": "Download the converted PDF document."
             }
         ]
@@ -207,16 +237,26 @@ export const howToSchemas = {
             {
                 "@type": "HowToStep",
                 "name": "Step 5",
-                "text": "Click the 'Convert' button to start the BMP to PDF conversion process."
+                "text": "Optionally click the crop icon on an image to crop it or trim plain borders. Premium users can also auto-detect a document in a photo and straighten it."
             },
             {
                 "@type": "HowToStep",
                 "name": "Step 6",
-                "text": "Wait for the conversion process to finish."
+                "text": "To avoid white margins, choose 'Same as image' under Page Size so each page takes the size of its image."
             },
             {
                 "@type": "HowToStep",
                 "name": "Step 7",
+                "text": "Click the 'Convert' button to start the BMP to PDF conversion process."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Step 8",
+                "text": "Wait for the conversion process to finish."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Step 9",
                 "text": "Download the converted PDF document."
             }
         ]
@@ -293,16 +333,26 @@ export const howToSchemas = {
             {
                 "@type": "HowToStep",
                 "name": "Step 5",
-                "text": "Click the 'Convert' button to start the WebP to PDF conversion process."
+                "text": "Optionally click the crop icon on an image to crop it or trim plain borders. Premium users can also auto-detect a document in a photo and straighten it."
             },
             {
                 "@type": "HowToStep",
                 "name": "Step 6",
-                "text": "Wait for the conversion process to finish."
+                "text": "To avoid white margins, choose 'Same as image' under Page Size so each page takes the size of its image."
             },
             {
                 "@type": "HowToStep",
                 "name": "Step 7",
+                "text": "Click the 'Convert' button to start the WebP to PDF conversion process."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Step 8",
+                "text": "Wait for the conversion process to finish."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Step 9",
                 "text": "Download the converted PDF document."
             }
         ]
@@ -336,16 +386,21 @@ export const howToSchemas = {
             {
                 "@type": "HowToStep",
                 "name": "Step 5",
-                "text": "Click the 'Convert' button to start the HEIF to PDF conversion process."
+                "text": "To avoid white margins, choose 'Same as image' under Page Size so each page takes the size of its image."
             },
             {
                 "@type": "HowToStep",
                 "name": "Step 6",
-                "text": "Wait for the conversion process to finish."
+                "text": "Click the 'Convert' button to start the HEIF to PDF conversion process."
             },
             {
                 "@type": "HowToStep",
                 "name": "Step 7",
+                "text": "Wait for the conversion process to finish."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Step 8",
                 "text": "Download the converted PDF document."
             }
         ]
@@ -379,16 +434,21 @@ export const howToSchemas = {
             {
                 "@type": "HowToStep",
                 "name": "Step 5",
-                "text": "Click the 'Convert' button to start the HEIC to PDF conversion process."
+                "text": "To avoid white margins, choose 'Same as image' under Page Size so each page takes the size of its image."
             },
             {
                 "@type": "HowToStep",
                 "name": "Step 6",
-                "text": "Wait for the conversion process to finish."
+                "text": "Click the 'Convert' button to start the HEIC to PDF conversion process."
             },
             {
                 "@type": "HowToStep",
                 "name": "Step 7",
+                "text": "Wait for the conversion process to finish."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Step 8",
                 "text": "Download the converted PDF document."
             }
         ]
@@ -427,16 +487,26 @@ export const howToSchemas = {
             {
                 "@type": "HowToStep",
                 name: "Step 4",
-                text: "Initiate the conversion process by clicking the \"Convert to PDF\" button."
+                text: "Optionally click the crop icon on an image to crop it or trim plain borders. Premium users can also auto-detect a document in a photo and straighten it."
             },
             {
                 "@type": "HowToStep",
                 name: "Step 5",
-                text: "Wait for the conversion to complete."
+                text: "To avoid white margins, choose 'Same as image' under Page Size so each page takes the size of its image."
             },
             {
                 "@type": "HowToStep",
                 name: "Step 6",
+                text: "Initiate the conversion process by clicking the \"Convert to PDF\" button."
+            },
+            {
+                "@type": "HowToStep",
+                name: "Step 7",
+                text: "Wait for the conversion to complete."
+            },
+            {
+                "@type": "HowToStep",
+                name: "Step 8",
                 text: "Download the resulting PDF file containing your images."
             }
         ]

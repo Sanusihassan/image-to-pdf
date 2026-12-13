@@ -39,6 +39,18 @@ export const faq: FaqContent = {
         answer: "Yes. Converting photos and JPG images to PDF is free, with no sign-up and no watermark, on desktop, Android or iPhone.",
       },
       {
+        question: "Can I crop JPG images before converting them to PDF?",
+        answer: "Yes. Click the crop icon on an image, drag the handles and click «Apply», or use «Trim borders» to remove plain white or black edges automatically. Applying one crop to all images is a premium feature.",
+      },
+      {
+        question: "Can I turn a photo of a document into a clean PDF page?",
+        answer: "Yes. Open the crop tool and click «Auto-detect document»: the page is found in the photo, you can adjust its corners, and it is straightened into a flat page. This is a premium feature that uses AI tokens.",
+      },
+      {
+        question: "How do I make the PDF page the same size as my image?",
+        answer: "Choose «Same as image» under Page Size. Each page then takes the size of its image, with no white space around it. Set Margins to «None» for edge-to-edge pages.",
+      },
+      {
         question: "Are my files safe?",
         answer: "Yes. Your files are transferred over an encrypted (TLS) connection and automatically deleted from our servers after processing.",
       },
@@ -55,6 +67,10 @@ export const faq: FaqContent = {
       {
         question: "Is the GIF to PDF converter free?",
         answer: "Yes. It's free, needs no sign-up and adds no watermark.",
+      },
+      {
+        question: "How do I make the PDF page the same size as my image?",
+        answer: "Choose «Same as image» under Page Size. Each page then takes the size of its image, with no white space around it. Set Margins to «None» for edge-to-edge pages.",
       },
       {
         question: "Are my files safe?",
@@ -75,6 +91,10 @@ export const faq: FaqContent = {
         answer: "Yes. Add all your photos and turn on «Merge all images into one PDF file».",
       },
       {
+        question: "How do I make the PDF page the same size as my image?",
+        answer: "Choose «Same as image» under Page Size. Each page then takes the size of its image, with no white space around it. Set Margins to «None» for edge-to-edge pages.",
+      },
+      {
         question: "Are my files safe?",
         answer: "Yes. Your files are transferred over an encrypted (TLS) connection and automatically deleted from our servers after processing.",
       },
@@ -91,6 +111,10 @@ export const faq: FaqContent = {
       {
         question: "What is a TIFF file?",
         answer: "TIFF is a high-quality image format often used for scans, faxes and print work. The files are large and many viewers can't open them, so converting to PDF makes them easier to share.",
+      },
+      {
+        question: "How do I make the PDF page the same size as my image?",
+        answer: "Choose «Same as image» under Page Size. Each page then takes the size of its image, with no white space around it. Set Margins to «None» for edge-to-edge pages.",
       },
       {
         question: "Are my files safe?",
@@ -111,6 +135,18 @@ export const faq: FaqContent = {
         answer: "Yes. It's free, needs no sign-up and adds no watermark.",
       },
       {
+        question: "Can I crop PNG images before converting them to PDF?",
+        answer: "Yes. Click the crop icon on an image, drag the handles and click «Apply», or use «Trim borders» to remove plain white or black edges automatically. Applying one crop to all images is a premium feature.",
+      },
+      {
+        question: "Can I turn a photo of a document into a clean PDF page?",
+        answer: "Yes. Open the crop tool and click «Auto-detect document»: the page is found in the photo, you can adjust its corners, and it is straightened into a flat page. This is a premium feature that uses AI tokens.",
+      },
+      {
+        question: "How do I make the PDF page the same size as my image?",
+        answer: "Choose «Same as image» under Page Size. Each page then takes the size of its image, with no white space around it. Set Margins to «None» for edge-to-edge pages.",
+      },
+      {
         question: "Are my files safe?",
         answer: "Yes. Your files are transferred over an encrypted (TLS) connection and automatically deleted from our servers after processing.",
       },
@@ -129,6 +165,18 @@ export const faq: FaqContent = {
         answer: "BMP is an uncompressed Windows bitmap image. The files are large, so converting them to PDF makes them easier to share, print and store.",
       },
       {
+        question: "Can I crop BMP images before converting them to PDF?",
+        answer: "Yes. Click the crop icon on an image, drag the handles and click «Apply», or use «Trim borders» to remove plain white or black edges automatically. Applying one crop to all images is a premium feature.",
+      },
+      {
+        question: "Can I turn a photo of a document into a clean PDF page?",
+        answer: "Yes. Open the crop tool and click «Auto-detect document»: the page is found in the photo, you can adjust its corners, and it is straightened into a flat page. This is a premium feature that uses AI tokens.",
+      },
+      {
+        question: "How do I make the PDF page the same size as my image?",
+        answer: "Choose «Same as image» under Page Size. Each page then takes the size of its image, with no white space around it. Set Margins to «None» for edge-to-edge pages.",
+      },
+      {
         question: "Are my files safe?",
         answer: "Yes. Your files are transferred over an encrypted (TLS) connection and automatically deleted from our servers after processing.",
       },
@@ -145,6 +193,18 @@ export const faq: FaqContent = {
       {
         question: "What is a WebP file?",
         answer: "WebP is an image format made for the web and used by many websites. Converting it to PDF lets you open, print and share the image anywhere.",
+      },
+      {
+        question: "Can I crop WebP images before converting them to PDF?",
+        answer: "Yes. Click the crop icon on an image, drag the handles and click «Apply», or use «Trim borders» to remove plain white or black edges automatically. Applying one crop to all images is a premium feature.",
+      },
+      {
+        question: "Can I turn a photo of a document into a clean PDF page?",
+        answer: "Yes. Open the crop tool and click «Auto-detect document»: the page is found in the photo, you can adjust its corners, and it is straightened into a flat page. This is a premium feature that uses AI tokens.",
+      },
+      {
+        question: "How do I make the PDF page the same size as my image?",
+        answer: "Choose «Same as image» under Page Size. Each page then takes the size of its image, with no white space around it. Set Margins to «None» for edge-to-edge pages.",
       },
       {
         question: "Are my files safe?",
@@ -181,6 +241,18 @@ export const faq: FaqContent = {
       {
         question: "Is it free to convert images to PDF?",
         answer: "Yes. It's free, needs no sign-up and adds no watermark, on desktop, Android or iPhone.",
+      },
+      {
+        question: "Can I crop images before converting them to PDF?",
+        answer: "Yes. Click the crop icon on an image, drag the handles and click «Apply», or use «Trim borders» to remove plain white or black edges automatically. Applying one crop to all images is a premium feature.",
+      },
+      {
+        question: "Can I turn a photo of a document into a clean PDF page?",
+        answer: "Yes. Open the crop tool and click «Auto-detect document»: the page is found in the photo, you can adjust its corners, and it is straightened into a flat page. This is a premium feature that uses AI tokens.",
+      },
+      {
+        question: "How do I make the PDF page the same size as my image?",
+        answer: "Choose «Same as image» under Page Size. Each page then takes the size of its image, with no white space around it. Set Margins to «None» for edge-to-edge pages.",
       },
       {
         question: "Are my files safe?",

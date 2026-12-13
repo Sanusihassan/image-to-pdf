@@ -30,16 +30,26 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 name: "步骤 5",
-                text: "点击“转换”按钮开始JPG转PDF的转换过程。",
+                text: "可选：点击图片上的裁剪图标进行裁剪或去除纯色边框。高级用户还可以自动检测照片中的文档并将其拉正。",
             },
             {
                 "@type": "HowToStep",
                 name: "步骤 6",
-                text: "等待转换过程完成。",
+                text: "如需避免白边，请在页面大小中选择“与图片相同”，每一页都会采用其图片的尺寸。",
             },
             {
                 "@type": "HowToStep",
                 name: "步骤 7",
+                text: "点击“转换”按钮开始JPG转PDF的转换过程。",
+            },
+            {
+                "@type": "HowToStep",
+                name: "步骤 8",
+                text: "等待转换过程完成。",
+            },
+            {
+                "@type": "HowToStep",
+                name: "步骤 9",
                 text: "下载转换后的PDF文档。",
             },
         ],
@@ -73,16 +83,26 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 "name": "第5步",
-                "text": "单击“转换”按钮开始PNG到PDF转换过程。"
+                "text": "可选：点击图片上的裁剪图标进行裁剪或去除纯色边框。高级用户还可以自动检测照片中的文档并将其拉正。"
             },
             {
                 "@type": "HowToStep",
                 "name": "第6步",
-                "text": "等待转换过程完成。"
+                "text": "如需避免白边，请在页面大小中选择“与图片相同”，每一页都会采用其图片的尺寸。"
             },
             {
                 "@type": "HowToStep",
                 "name": "第7步",
+                "text": "单击“转换”按钮开始PNG到PDF转换过程。"
+            },
+            {
+                "@type": "HowToStep",
+                "name": "第8步",
+                "text": "等待转换过程完成。"
+            },
+            {
+                "@type": "HowToStep",
+                "name": "第9步",
                 "text": "下载转换后的PDF文档。"
             }
         ]
@@ -111,21 +131,26 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 "name": "第4步",
-                "text": "根据需要配置设置，如方向、页面大小和边距。"
+                "text": "如需避免白边，请在页面大小中选择“与图片相同”，每一页都会采用其图片的尺寸。"
             },
             {
                 "@type": "HowToStep",
                 "name": "第5步",
-                "text": "单击“转换”按钮开始GIF到PDF转换过程。"
+                "text": "根据需要配置设置，如方向、页面大小和边距。"
             },
             {
                 "@type": "HowToStep",
                 "name": "第6步",
-                "text": "等待转换过程完成。"
+                "text": "单击“转换”按钮开始GIF到PDF转换过程。"
             },
             {
                 "@type": "HowToStep",
                 "name": "第7步",
+                "text": "等待转换过程完成。"
+            },
+            {
+                "@type": "HowToStep",
+                "name": "第8步",
                 "text": "下载转换后的PDF文档。"
             }
         ]
@@ -159,16 +184,21 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 "name": "第5步",
-                "text": "点击“转换”按钮开始TIFF到PDF的转换过程。"
+                "text": "如需避免白边，请在页面大小中选择“与图片相同”，每一页都会采用其图片的尺寸。"
             },
             {
                 "@type": "HowToStep",
                 "name": "第6步",
-                "text": "等待转换过程完成。"
+                "text": "点击“转换”按钮开始TIFF到PDF的转换过程。"
             },
             {
                 "@type": "HowToStep",
                 "name": "第7步",
+                "text": "等待转换过程完成。"
+            },
+            {
+                "@type": "HowToStep",
+                "name": "第8步",
                 "text": "下载转换后的PDF文档。"
             }
         ]
@@ -202,16 +232,26 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 "name": "第5步",
-                "text": "点击“转换”按钮开始BMP到PDF的转换过程。"
+                "text": "可选：点击图片上的裁剪图标进行裁剪或去除纯色边框。高级用户还可以自动检测照片中的文档并将其拉正。"
             },
             {
                 "@type": "HowToStep",
                 "name": "第6步",
-                "text": "等待转换过程完成。"
+                "text": "如需避免白边，请在页面大小中选择“与图片相同”，每一页都会采用其图片的尺寸。"
             },
             {
                 "@type": "HowToStep",
                 "name": "第7步",
+                "text": "点击“转换”按钮开始BMP到PDF的转换过程。"
+            },
+            {
+                "@type": "HowToStep",
+                "name": "第8步",
+                "text": "等待转换过程完成。"
+            },
+            {
+                "@type": "HowToStep",
+                "name": "第9步",
                 "text": "下载转换后的PDF文档。"
             }
         ]
@@ -288,16 +328,26 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 "name": "第5步",
-                "text": "点击“转换”按钮开始WebP到PDF的转换过程。"
+                "text": "可选：点击图片上的裁剪图标进行裁剪或去除纯色边框。高级用户还可以自动检测照片中的文档并将其拉正。"
             },
             {
                 "@type": "HowToStep",
                 "name": "第6步",
-                "text": "等待转换过程完成。"
+                "text": "如需避免白边，请在页面大小中选择“与图片相同”，每一页都会采用其图片的尺寸。"
             },
             {
                 "@type": "HowToStep",
                 "name": "第7步",
+                "text": "点击“转换”按钮开始WebP到PDF的转换过程。"
+            },
+            {
+                "@type": "HowToStep",
+                "name": "第8步",
+                "text": "等待转换过程完成。"
+            },
+            {
+                "@type": "HowToStep",
+                "name": "第9步",
                 "text": "下载转换后的PDF文档。"
             }
         ]
@@ -331,16 +381,21 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 "name": "第5步",
-                "text": "点击“转换”按钮开始HEIF到PDF的转换过程。"
+                "text": "如需避免白边，请在页面大小中选择“与图片相同”，每一页都会采用其图片的尺寸。"
             },
             {
                 "@type": "HowToStep",
                 "name": "第6步",
-                "text": "等待转换过程完成。"
+                "text": "点击“转换”按钮开始HEIF到PDF的转换过程。"
             },
             {
                 "@type": "HowToStep",
                 "name": "第7步",
+                "text": "等待转换过程完成。"
+            },
+            {
+                "@type": "HowToStep",
+                "name": "第8步",
                 "text": "下载转换后的PDF文档。"
             }
         ]
@@ -376,16 +431,21 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 "name": "第5步",
-                "text": "点击“转换”按钮开始HEIC到PDF的转换过程。"
+                "text": "如需避免白边，请在页面大小中选择“与图片相同”，每一页都会采用其图片的尺寸。"
             },
             {
                 "@type": "HowToStep",
                 "name": "第6步",
-                "text": "等待转换过程完成。"
+                "text": "点击“转换”按钮开始HEIC到PDF的转换过程。"
             },
             {
                 "@type": "HowToStep",
                 "name": "第7步",
+                "text": "等待转换过程完成。"
+            },
+            {
+                "@type": "HowToStep",
+                "name": "第8步",
                 "text": "下载转换后的PDF文档。"
             }
         ]
@@ -414,16 +474,26 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 name: "步骤 4",
-                text: "点击“转换为 PDF”按钮开始转换过程。"
+                text: "可选：点击图片上的裁剪图标进行裁剪或去除纯色边框。高级用户还可以自动检测照片中的文档并将其拉正。"
             },
             {
                 "@type": "HowToStep",
                 name: "步骤 5",
-                text: "等待转换过程完成。"
+                text: "如需避免白边，请在页面大小中选择“与图片相同”，每一页都会采用其图片的尺寸。"
             },
             {
                 "@type": "HowToStep",
                 name: "步骤 6",
+                text: "点击“转换为 PDF”按钮开始转换过程。"
+            },
+            {
+                "@type": "HowToStep",
+                name: "步骤 7",
+                text: "等待转换过程完成。"
+            },
+            {
+                "@type": "HowToStep",
+                name: "步骤 8",
                 text: "下载包含图像的生成的 PDF 文件。"
             }
         ]

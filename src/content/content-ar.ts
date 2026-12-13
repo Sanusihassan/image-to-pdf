@@ -13,7 +13,7 @@ export const tool: _tool = {
   JPG_to_PDF: {
     title: "تحويل JPG إلى PDF",
     seoTitle: "تحويل JPG إلى PDF مجانًا - دمج صور JPG في ملف PDF واحد",
-    description: "حوّل صور JPG إلى PDF مجانًا عبر الإنترنت. اجمع عدة صور في ملف PDF واحد، بدون تسجيل وبدون علامة مائية.",
+    description: "حوّل JPG إلى PDF مجانًا عبر الإنترنت. قص الصور، وأزل الحواف، واجعل كل صفحة بحجم صورتها، وادمج عدة ملفات في PDF واحد. دون تسجيل.",
     color: "#f1c40f",
     type: ".jpg",
     to: "/jpg-to-pdf",
@@ -36,7 +36,7 @@ export const tool: _tool = {
   PNG_to_PDF: {
     title: "تحويل PNG إلى PDF",
     seoTitle: "تحويل PNG إلى PDF - محول مجاني عبر الإنترنت",
-    description: "تحويل ملفات الصور PNG إلى مستندات PDF",
+    description: "حوّل PNG إلى PDF مجانًا عبر الإنترنت. قص الصور، وأزل الحواف، واجعل كل صفحة بحجم صورتها، وادمج عدة ملفات في PDF واحد. دون تسجيل.",
     color: "#3498db",
     type: ".png",
     to: "/png-to-pdf",
@@ -105,7 +105,7 @@ export const tool: _tool = {
   BMP_to_PDF: {
     title: "تحويل BMP إلى PDF",
     seoTitle: "تحويل BMP إلى PDF - محول مجاني عبر الإنترنت",
-    description: "تحويل ملفات الصور BMP إلى مستندات PDF",
+    description: "حوّل BMP إلى PDF مجانًا عبر الإنترنت. قص الصور، وأزل الحواف، واجعل كل صفحة بحجم صورتها، وادمج عدة ملفات في PDF واحد. دون تسجيل.",
     color: "#573b26",
     type: ".bmp",
     to: "/bmp-to-pdf",
@@ -151,7 +151,7 @@ export const tool: _tool = {
   WebP_to_PDF: {
     title: "تحويل WebP إلى PDF",
     seoTitle: "تحويل WebP إلى PDF - محول مجاني عبر الإنترنت",
-    description: "تحويل ملفات الصور WebP إلى مستندات PDF",
+    description: "حوّل WebP إلى PDF مجانًا عبر الإنترنت. قص الصور، وأزل الحواف، واجعل كل صفحة بحجم صورتها، وادمج عدة ملفات في PDF واحد. دون تسجيل.",
     color: "#6fc21f",
     type: ".webp",
     to: "/webp-to-pdf",
@@ -381,7 +381,7 @@ export const tool: _tool = {
   Image_to_PDF: {
     title: "تحويل الصور إلى PDF",
     seoTitle: "تحويل الصور إلى PDF مجانًا - تحويل صورة أو عدة صور إلى PDF",
-    description: "حوّل الصور إلى PDF مجانًا عبر الإنترنت: JPG وPNG وHEIC وغيرها. اجمع عدة صور في ملف PDF واحد، بدون تسجيل.",
+    description: "حوّل الصور إلى PDF مجانًا عبر الإنترنت. قص الصور، وأزل الحواف، وقوّم صور المستندات، واجعل كل صفحة بحجم صورتها. دون تسجيل.",
     color: "#3498db",
     type: "image",
     to: "/image-to-pdf",

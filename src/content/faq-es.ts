@@ -17,6 +17,18 @@ export const faq: FaqContent = {
         answer: "Sí. Convertir fotos o imágenes JPG a PDF es gratis, sin registro y sin marcas de agua. Funciona en el navegador, en computadora, Android o iPhone.",
       },
       {
+        question: "¿Puedo recortar imágenes JPG antes de convertirlas a PDF?",
+        answer: "Sí. Haz clic en el icono de recorte de una imagen, arrastra los controles y pulsa «Aplicar», o usa «Quitar bordes» para eliminar automáticamente los bordes blancos o negros lisos. Aplicar un mismo recorte a todas las imágenes es una función premium.",
+      },
+      {
+        question: "¿Puedo convertir la foto de un documento en una página PDF limpia?",
+        answer: "Sí. Abre la herramienta de recorte y pulsa «Detectar documento»: se localiza la página en la foto, puedes ajustar sus esquinas y se endereza como una página plana. Es una función premium que usa tokens de IA.",
+      },
+      {
+        question: "¿Cómo hago que la página del PDF tenga el mismo tamaño que mi imagen?",
+        answer: "Elige «Igual que la imagen» en Tamaño de página. Cada página toma el tamaño de su imagen, sin espacio blanco alrededor. Pon Márgenes en «Ninguno» para páginas de borde a borde.",
+      },
+      {
         question: "¿Mis archivos están seguros?",
         answer: "Sí. Tus archivos se transfieren mediante una conexión cifrada (TLS) y se eliminan automáticamente de nuestros servidores después del procesamiento.",
       },
@@ -35,6 +47,18 @@ export const faq: FaqContent = {
         answer: "Sí. Es gratis, sin registro y sin marcas de agua, y funciona en cualquier navegador.",
       },
       {
+        question: "¿Puedo recortar imágenes PNG antes de convertirlas a PDF?",
+        answer: "Sí. Haz clic en el icono de recorte de una imagen, arrastra los controles y pulsa «Aplicar», o usa «Quitar bordes» para eliminar automáticamente los bordes blancos o negros lisos. Aplicar un mismo recorte a todas las imágenes es una función premium.",
+      },
+      {
+        question: "¿Puedo convertir la foto de un documento en una página PDF limpia?",
+        answer: "Sí. Abre la herramienta de recorte y pulsa «Detectar documento»: se localiza la página en la foto, puedes ajustar sus esquinas y se endereza como una página plana. Es una función premium que usa tokens de IA.",
+      },
+      {
+        question: "¿Cómo hago que la página del PDF tenga el mismo tamaño que mi imagen?",
+        answer: "Elige «Igual que la imagen» en Tamaño de página. Cada página toma el tamaño de su imagen, sin espacio blanco alrededor. Pon Márgenes en «Ninguno» para páginas de borde a borde.",
+      },
+      {
         question: "¿Mis archivos están seguros?",
         answer: "Sí. Tus archivos se transfieren mediante una conexión cifrada (TLS) y se eliminan automáticamente de nuestros servidores después del procesamiento.",
       },
@@ -51,6 +75,10 @@ export const faq: FaqContent = {
       {
         question: "¿Puedo unir varias fotos HEIC en un solo PDF?",
         answer: "Sí. Agrega todas tus fotos y marca la opción «Combinar todas las imágenes en un archivo PDF».",
+      },
+      {
+        question: "¿Cómo hago que la página del PDF tenga el mismo tamaño que mi imagen?",
+        answer: "Elige «Igual que la imagen» en Tamaño de página. Cada página toma el tamaño de su imagen, sin espacio blanco alrededor. Pon Márgenes en «Ninguno» para páginas de borde a borde.",
       },
       {
         question: "¿Mis archivos están seguros?",

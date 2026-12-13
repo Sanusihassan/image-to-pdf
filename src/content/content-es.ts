@@ -14,7 +14,7 @@ export const tool: _tool = {
   JPG_to_PDF: {
     title: "Convertir JPG a PDF",
     seoTitle: "Convertir JPG a PDF Gratis - Unir Imágenes JPG en un PDF",
-    description: "Convierte imágenes JPG a PDF gratis y en línea. Une varias fotos JPEG en un solo PDF, sin registro y sin marcas de agua.",
+    description: "Convierte JPG a PDF online gratis. Recorta imágenes, quita bordes, ajusta cada página a la imagen y une varios archivos en un PDF. Sin registro.",
     color: "#f1c40f",
     type: ".jpg",
     to: "/jpg-to-pdf",
@@ -37,7 +37,7 @@ export const tool: _tool = {
   PNG_to_PDF: {
     title: "Convertir PNG a PDF",
     seoTitle: "Convertir PNG a PDF Gratis - Convertidor de PNG a PDF",
-    description: "Convierte imágenes PNG a PDF gratis y en línea. Une varias imágenes en un solo PDF y elige la orientación, el tamaño de página y los márgenes. Sin registro.",
+    description: "Convierte PNG a PDF online gratis. Recorta imágenes, quita bordes, ajusta cada página a la imagen y une varios archivos en un PDF. Sin registro.",
     color: "#3498db",
     type: ".png",
     to: "/png-to-pdf",
@@ -106,7 +106,7 @@ export const tool: _tool = {
   BMP_to_PDF: {
     title: "BMP a PDF",
     seoTitle: "Convertir BMP a PDF - Convertidor gratuito",
-    description: "Convertir archivos de imagen BMP a documentos PDF",
+    description: "Convierte BMP a PDF online gratis. Recorta imágenes, quita bordes, ajusta cada página a la imagen y une varios archivos en un PDF. Sin registro.",
     color: "#573b26",
     type: ".bmp",
     to: "/bmp-to-pdf",
@@ -152,7 +152,7 @@ export const tool: _tool = {
   WebP_to_PDF: {
     title: "WebP a PDF",
     seoTitle: "Convertir WebP a PDF - Convertidor gratuito",
-    description: "Convertir archivos de imagen WebP a documentos PDF",
+    description: "Convierte WebP a PDF online gratis. Recorta imágenes, quita bordes, ajusta cada página a la imagen y une varios archivos en un PDF. Sin registro.",
     color: "#6fc21f",
     type: ".webp",
     to: "/webp-to-pdf",
@@ -382,7 +382,7 @@ export const tool: _tool = {
   Image_to_PDF: {
     title: "Imagen a PDF",
     seoTitle: "Convertir Imágenes a PDF - Convertidor gratuito",
-    description: "Convierte archivos de imagen (JPG, PNG, BMP, TIFF, GIF, SVG, WebP, HEIF) a documentos PDF",
+    description: "Convierte imágenes y fotos a PDF online gratis. Recorta, quita bordes, endereza fotos de documentos y ajusta cada página a la imagen. Sin registro.",
     color: "#3498db",
     type: "image",
     to: "/image-to-pdf",

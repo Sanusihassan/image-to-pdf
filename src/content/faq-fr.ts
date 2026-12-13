@@ -17,6 +17,18 @@ export const faq: FaqContent = {
         answer: "Oui. Convertir une photo ou une image JPG en PDF est gratuit, sans inscription ni filigrane. L'outil fonctionne dans votre navigateur, sur ordinateur, Android ou iPhone.",
       },
       {
+        question: "Puis-je rogner des images JPG avant de les convertir en PDF ?",
+        answer: "Oui. Cliquez sur l'icône de rognage d'une image, faites glisser les poignées puis cliquez sur « Appliquer », ou utilisez « Supprimer les bordures » pour supprimer automatiquement les bords blancs ou noirs unis. Appliquer un même rognage à toutes les images est une fonction premium.",
+      },
+      {
+        question: "Puis-je transformer la photo d'un document en une page PDF propre ?",
+        answer: "Oui. Ouvrez l'outil de rognage et cliquez sur « Détecter le document » : la page est repérée sur la photo, vous pouvez ajuster ses coins et elle est redressée en page plane. C'est une fonction premium qui utilise des jetons IA.",
+      },
+      {
+        question: "Comment faire pour que la page PDF ait la même taille que mon image ?",
+        answer: "Choisissez « Identique à l'image » dans Taille de la page. Chaque page prend alors la taille de son image, sans espace blanc autour. Réglez Marges sur « Aucune » pour des pages bord à bord.",
+      },
+      {
         question: "Mes fichiers sont-ils en sécurité ?",
         answer: "Oui. Vos fichiers sont transférés via une connexion chiffrée (TLS) et supprimés automatiquement de nos serveurs après le traitement.",
       },

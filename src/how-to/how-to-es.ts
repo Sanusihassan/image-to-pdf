@@ -30,16 +30,26 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 name: "Paso 5",
-                text: "Haz clic en el botón 'Convertir' para iniciar el proceso de conversión de JPG a PDF.",
+                text: "Si quieres, haz clic en el icono de recorte de una imagen para recortarla o quitar bordes lisos. Los usuarios Premium también pueden detectar un documento en una foto y enderezarlo.",
             },
             {
                 "@type": "HowToStep",
                 name: "Paso 6",
-                text: "Espera a que termine el proceso de conversión.",
+                text: "Para evitar márgenes blancos, elige «Igual que la imagen» en Tamaño de página para que cada página tenga el tamaño de su imagen.",
             },
             {
                 "@type": "HowToStep",
                 name: "Paso 7",
+                text: "Haz clic en el botón 'Convertir' para iniciar el proceso de conversión de JPG a PDF.",
+            },
+            {
+                "@type": "HowToStep",
+                name: "Paso 8",
+                text: "Espera a que termine el proceso de conversión.",
+            },
+            {
+                "@type": "HowToStep",
+                name: "Paso 9",
                 text: "Descarga el documento PDF convertido.",
             },
         ],
@@ -73,16 +83,26 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 name: "Paso 5",
-                text: "Haz clic en el botón 'Convertir' para iniciar el proceso de conversión de PNG a PDF."
+                text: "Si quieres, haz clic en el icono de recorte de una imagen para recortarla o quitar bordes lisos. Los usuarios Premium también pueden detectar un documento en una foto y enderezarlo."
             },
             {
                 "@type": "HowToStep",
                 name: "Paso 6",
-                text: "Espera a que finalice el proceso de conversión."
+                text: "Para evitar márgenes blancos, elige «Igual que la imagen» en Tamaño de página para que cada página tenga el tamaño de su imagen."
             },
             {
                 "@type": "HowToStep",
                 name: "Paso 7",
+                text: "Haz clic en el botón 'Convertir' para iniciar el proceso de conversión de PNG a PDF."
+            },
+            {
+                "@type": "HowToStep",
+                name: "Paso 8",
+                text: "Espera a que finalice el proceso de conversión."
+            },
+            {
+                "@type": "HowToStep",
+                name: "Paso 9",
                 text: "Descarga el documento PDF convertido."
             }
         ]
@@ -111,21 +131,26 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 name: "Paso 4",
-                text: "Configura ajustes como orientación, tamaño de página y margen si es necesario."
+                text: "Para evitar márgenes blancos, elige «Igual que la imagen» en Tamaño de página para que cada página tenga el tamaño de su imagen."
             },
             {
                 "@type": "HowToStep",
                 name: "Paso 5",
-                text: "Haz clic en el botón 'Convertir' para iniciar el proceso de conversión de GIF a PDF."
+                text: "Configura ajustes como orientación, tamaño de página y margen si es necesario."
             },
             {
                 "@type": "HowToStep",
                 name: "Paso 6",
-                text: "Espera a que finalice el proceso de conversión."
+                text: "Haz clic en el botón 'Convertir' para iniciar el proceso de conversión de GIF a PDF."
             },
             {
                 "@type": "HowToStep",
                 name: "Paso 7",
+                text: "Espera a que finalice el proceso de conversión."
+            },
+            {
+                "@type": "HowToStep",
+                name: "Paso 8",
                 text: "Descarga el documento PDF convertido."
             }
         ]
@@ -159,16 +184,21 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 name: "Paso 5",
-                text: "Haz clic en el botón 'Convertir' para iniciar el proceso de conversión de TIFF a PDF."
+                text: "Para evitar márgenes blancos, elige «Igual que la imagen» en Tamaño de página para que cada página tenga el tamaño de su imagen."
             },
             {
                 "@type": "HowToStep",
                 name: "Paso 6",
-                text: "Espera a que finalice el proceso de conversión."
+                text: "Haz clic en el botón 'Convertir' para iniciar el proceso de conversión de TIFF a PDF."
             },
             {
                 "@type": "HowToStep",
                 name: "Paso 7",
+                text: "Espera a que finalice el proceso de conversión."
+            },
+            {
+                "@type": "HowToStep",
+                name: "Paso 8",
                 text: "Descarga el documento PDF convertido."
             }
         ]
@@ -202,16 +232,26 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 name: "Paso 5",
-                text: "Haz clic en el botón 'Convertir' para iniciar el proceso de conversión de BMP a PDF."
+                text: "Si quieres, haz clic en el icono de recorte de una imagen para recortarla o quitar bordes lisos. Los usuarios Premium también pueden detectar un documento en una foto y enderezarlo."
             },
             {
                 "@type": "HowToStep",
                 name: "Paso 6",
-                text: "Espera a que finalice el proceso de conversión."
+                text: "Para evitar márgenes blancos, elige «Igual que la imagen» en Tamaño de página para que cada página tenga el tamaño de su imagen."
             },
             {
                 "@type": "HowToStep",
                 name: "Paso 7",
+                text: "Haz clic en el botón 'Convertir' para iniciar el proceso de conversión de BMP a PDF."
+            },
+            {
+                "@type": "HowToStep",
+                name: "Paso 8",
+                text: "Espera a que finalice el proceso de conversión."
+            },
+            {
+                "@type": "HowToStep",
+                name: "Paso 9",
                 text: "Descarga el documento PDF convertido."
             }
         ]
@@ -288,16 +328,26 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 name: "Paso 5",
-                text: "Haz clic en el botón 'Convertir' para iniciar el proceso de conversión de WebP a PDF."
+                text: "Si quieres, haz clic en el icono de recorte de una imagen para recortarla o quitar bordes lisos. Los usuarios Premium también pueden detectar un documento en una foto y enderezarlo."
             },
             {
                 "@type": "HowToStep",
                 name: "Paso 6",
-                text: "Espera a que finalice el proceso de conversión."
+                text: "Para evitar márgenes blancos, elige «Igual que la imagen» en Tamaño de página para que cada página tenga el tamaño de su imagen."
             },
             {
                 "@type": "HowToStep",
                 name: "Paso 7",
+                text: "Haz clic en el botón 'Convertir' para iniciar el proceso de conversión de WebP a PDF."
+            },
+            {
+                "@type": "HowToStep",
+                name: "Paso 8",
+                text: "Espera a que finalice el proceso de conversión."
+            },
+            {
+                "@type": "HowToStep",
+                name: "Paso 9",
                 text: "Descarga el documento PDF convertido."
             }
         ]
@@ -331,16 +381,21 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 name: "Paso 5",
-                text: "Haz clic en el botón 'Convertir' para iniciar el proceso de conversión de HEIF a PDF."
+                text: "Para evitar márgenes blancos, elige «Igual que la imagen» en Tamaño de página para que cada página tenga el tamaño de su imagen."
             },
             {
                 "@type": "HowToStep",
                 name: "Paso 6",
-                text: "Espera a que finalice el proceso de conversión."
+                text: "Haz clic en el botón 'Convertir' para iniciar el proceso de conversión de HEIF a PDF."
             },
             {
                 "@type": "HowToStep",
                 name: "Paso 7",
+                text: "Espera a que finalice el proceso de conversión."
+            },
+            {
+                "@type": "HowToStep",
+                name: "Paso 8",
                 text: "Descarga el documento PDF convertido."
             }
         ]
@@ -374,16 +429,21 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 name: "Paso 5",
-                text: "Haz clic en el botón 'Convertir' para iniciar el proceso de conversión de HEIC a PDF."
+                text: "Para evitar márgenes blancos, elige «Igual que la imagen» en Tamaño de página para que cada página tenga el tamaño de su imagen."
             },
             {
                 "@type": "HowToStep",
                 name: "Paso 6",
-                text: "Espera a que finalice el proceso de conversión."
+                text: "Haz clic en el botón 'Convertir' para iniciar el proceso de conversión de HEIC a PDF."
             },
             {
                 "@type": "HowToStep",
                 name: "Paso 7",
+                text: "Espera a que finalice el proceso de conversión."
+            },
+            {
+                "@type": "HowToStep",
+                name: "Paso 8",
                 text: "Descarga el documento PDF convertido."
             }
         ]
@@ -413,16 +473,26 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 name: "Paso 4",
-                text: "Inicia el proceso de conversión haciendo clic en el botón 'Convertir a PDF'."
+                text: "Si quieres, haz clic en el icono de recorte de una imagen para recortarla o quitar bordes lisos. Los usuarios Premium también pueden detectar un documento en una foto y enderezarlo."
             },
             {
                 "@type": "HowToStep",
                 name: "Paso 5",
-                text: "Espera a que se complete el proceso de conversión."
+                text: "Para evitar márgenes blancos, elige «Igual que la imagen» en Tamaño de página para que cada página tenga el tamaño de su imagen."
             },
             {
                 "@type": "HowToStep",
                 name: "Paso 6",
+                text: "Inicia el proceso de conversión haciendo clic en el botón 'Convertir a PDF'."
+            },
+            {
+                "@type": "HowToStep",
+                name: "Paso 7",
+                text: "Espera a que se complete el proceso de conversión."
+            },
+            {
+                "@type": "HowToStep",
+                name: "Paso 8",
                 text: "Descarga el archivo PDF resultante que contiene tus imágenes."
             }
         ]

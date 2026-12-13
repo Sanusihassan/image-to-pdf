@@ -14,7 +14,7 @@ export const tool: _tool = {
   JPG_to_PDF: {
     title: "JPG को PDF में बदलें",
     seoTitle: "JPG को PDF में ऑनलाइन बदलें - मुफ्त कनवर्टर",
-    description: "JPG छवि फाइलों को PDF दस्तावेज़ों में बदलें",
+    description: "JPG को PDF में मुफ़्त ऑनलाइन बदलें। इमेज क्रॉप करें, किनारे हटाएँ, हर पेज को इमेज के आकार का बनाएँ और कई फ़ाइलें एक PDF में जोड़ें।",
     color: "#f1c40f",
     type: ".jpg",
     to: "/jpg-to-pdf",
@@ -37,7 +37,7 @@ export const tool: _tool = {
   PNG_to_PDF: {
     title: "PNG को PDF में बदलें",
     seoTitle: "PNG को PDF में ऑनलाइन बदलें - मुफ्त कनवर्टर",
-    description: "PNG छवि फाइलों को PDF दस्तावेज़ों में बदलें",
+    description: "PNG को PDF में मुफ़्त ऑनलाइन बदलें। इमेज क्रॉप करें, किनारे हटाएँ, हर पेज को इमेज के आकार का बनाएँ और कई फ़ाइलें एक PDF में जोड़ें।",
     color: "#3498db",
     type: ".png",
     to: "/png-to-pdf",
@@ -106,7 +106,7 @@ export const tool: _tool = {
   BMP_to_PDF: {
     title: "BMP को PDF में बदलें",
     seoTitle: "BMP को PDF में ऑनलाइन बदलें - मुफ्त कनवर्टर",
-    description: "BMP छवि फाइलों को PDF दस्तावेज़ों में बदलें",
+    description: "BMP को PDF में मुफ़्त ऑनलाइन बदलें। इमेज क्रॉप करें, किनारे हटाएँ, हर पेज को इमेज के आकार का बनाएँ और कई फ़ाइलें एक PDF में जोड़ें।",
     color: "#573b26",
     type: ".bmp",
     to: "/bmp-to-pdf",
@@ -152,7 +152,7 @@ export const tool: _tool = {
   WebP_to_PDF: {
     title: "WebP को PDF में बदलें",
     seoTitle: "WebP को PDF में ऑनलाइन बदलें - मुफ्त कनवर्टर",
-    description: "WebP छवि फाइलों को PDF दस्तावेज़ों में बदलें",
+    description: "WebP को PDF में मुफ़्त ऑनलाइन बदलें। इमेज क्रॉप करें, किनारे हटाएँ, हर पेज को इमेज के आकार का बनाएँ और कई फ़ाइलें एक PDF में जोड़ें।",
     color: "#6fc21f",
     type: ".webp",
     to: "/webp-to-pdf",
@@ -382,7 +382,7 @@ export const tool: _tool = {
   Image_to_PDF: {
     title: "छवि को PDF में बदलें",
     seoTitle: "छवियों को PDF में ऑनलाइन बदलें - मुफ्त कनवर्टर",
-    description: "छवि फाइलों (JPG, PNG, BMP, TIFF, GIF, SVG, WebP, HEIF) को PDF दस्तावेजों में बदलें",
+    description: "इमेज और फ़ोटो को PDF में मुफ़्त ऑनलाइन बदलें। क्रॉप करें, किनारे हटाएँ, दस्तावेज़ की फ़ोटो सीधी करें और हर पेज को इमेज के आकार का बनाएँ।",
     color: "#3498db",
     type: "image",
     to: "/image-to-pdf",

@@ -31,16 +31,26 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 name: "Étape 5",
-                text: "Cliquez sur le bouton 'Convertir' pour démarrer le processus de conversion de JPG à PDF.",
+                text: "Si besoin, cliquez sur l'icône de rognage d'une image pour la rogner ou supprimer les bordures unies. Les utilisateurs Premium peuvent aussi détecter un document sur une photo et le redresser.",
             },
             {
                 "@type": "HowToStep",
                 name: "Étape 6",
-                text: "Attendez la fin du processus de conversion.",
+                text: "Pour éviter les marges blanches, choisissez « Identique à l'image » dans Taille de la page : chaque page prend la taille de son image.",
             },
             {
                 "@type": "HowToStep",
                 name: "Étape 7",
+                text: "Cliquez sur le bouton 'Convertir' pour démarrer le processus de conversion de JPG à PDF.",
+            },
+            {
+                "@type": "HowToStep",
+                name: "Étape 8",
+                text: "Attendez la fin du processus de conversion.",
+            },
+            {
+                "@type": "HowToStep",
+                name: "Étape 9",
                 text: "Téléchargez le document PDF converti.",
             },
         ],
@@ -74,16 +84,26 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 "name": "Étape 5",
-                "text": "Cliquez sur le bouton 'Convertir' pour démarrer le processus de conversion PNG en PDF."
+                "text": "Si besoin, cliquez sur l'icône de rognage d'une image pour la rogner ou supprimer les bordures unies. Les utilisateurs Premium peuvent aussi détecter un document sur une photo et le redresser."
             },
             {
                 "@type": "HowToStep",
                 "name": "Étape 6",
-                "text": "Attendez que le processus de conversion soit terminé."
+                "text": "Pour éviter les marges blanches, choisissez « Identique à l'image » dans Taille de la page : chaque page prend la taille de son image."
             },
             {
                 "@type": "HowToStep",
                 "name": "Étape 7",
+                "text": "Cliquez sur le bouton 'Convertir' pour démarrer le processus de conversion PNG en PDF."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Étape 8",
+                "text": "Attendez que le processus de conversion soit terminé."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Étape 9",
                 "text": "Téléchargez le document PDF converti."
             }
         ]
@@ -112,21 +132,26 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 "name": "Étape 4",
-                "text": "Configurez les paramètres tels que l'orientation, la taille de la page et la marge si nécessaire."
+                "text": "Pour éviter les marges blanches, choisissez « Identique à l'image » dans Taille de la page : chaque page prend la taille de son image."
             },
             {
                 "@type": "HowToStep",
                 "name": "Étape 5",
-                "text": "Cliquez sur le bouton 'Convertir' pour démarrer le processus de conversion GIF en PDF."
+                "text": "Configurez les paramètres tels que l'orientation, la taille de la page et la marge si nécessaire."
             },
             {
                 "@type": "HowToStep",
                 "name": "Étape 6",
-                "text": "Attendez que le processus de conversion soit terminé."
+                "text": "Cliquez sur le bouton 'Convertir' pour démarrer le processus de conversion GIF en PDF."
             },
             {
                 "@type": "HowToStep",
                 "name": "Étape 7",
+                "text": "Attendez que le processus de conversion soit terminé."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Étape 8",
                 "text": "Téléchargez le document PDF converti."
             }
         ]
@@ -160,16 +185,21 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 "name": "Étape 5",
-                "text": "Cliquez sur le bouton 'Convertir' pour démarrer le processus de conversion TIFF en PDF."
+                "text": "Pour éviter les marges blanches, choisissez « Identique à l'image » dans Taille de la page : chaque page prend la taille de son image."
             },
             {
                 "@type": "HowToStep",
                 "name": "Étape 6",
-                "text": "Attendez que le processus de conversion soit terminé."
+                "text": "Cliquez sur le bouton 'Convertir' pour démarrer le processus de conversion TIFF en PDF."
             },
             {
                 "@type": "HowToStep",
                 "name": "Étape 7",
+                "text": "Attendez que le processus de conversion soit terminé."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Étape 8",
                 "text": "Téléchargez le document PDF converti."
             }
         ]
@@ -203,16 +233,26 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 "name": "Étape 5",
-                "text": "Cliquez sur le bouton 'Convertir' pour démarrer le processus de conversion BMP en PDF."
+                "text": "Si besoin, cliquez sur l'icône de rognage d'une image pour la rogner ou supprimer les bordures unies. Les utilisateurs Premium peuvent aussi détecter un document sur une photo et le redresser."
             },
             {
                 "@type": "HowToStep",
                 "name": "Étape 6",
-                "text": "Attendez que le processus de conversion soit terminé."
+                "text": "Pour éviter les marges blanches, choisissez « Identique à l'image » dans Taille de la page : chaque page prend la taille de son image."
             },
             {
                 "@type": "HowToStep",
                 "name": "Étape 7",
+                "text": "Cliquez sur le bouton 'Convertir' pour démarrer le processus de conversion BMP en PDF."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Étape 8",
+                "text": "Attendez que le processus de conversion soit terminé."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Étape 9",
                 "text": "Téléchargez le document PDF converti."
             }
         ]
@@ -289,16 +329,26 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 "name": "Étape 5",
-                "text": "Cliquez sur le bouton 'Convertir' pour démarrer le processus de conversion WebP en PDF."
+                "text": "Si besoin, cliquez sur l'icône de rognage d'une image pour la rogner ou supprimer les bordures unies. Les utilisateurs Premium peuvent aussi détecter un document sur une photo et le redresser."
             },
             {
                 "@type": "HowToStep",
                 "name": "Étape 6",
-                "text": "Attendez que le processus de conversion soit terminé."
+                "text": "Pour éviter les marges blanches, choisissez « Identique à l'image » dans Taille de la page : chaque page prend la taille de son image."
             },
             {
                 "@type": "HowToStep",
                 "name": "Étape 7",
+                "text": "Cliquez sur le bouton 'Convertir' pour démarrer le processus de conversion WebP en PDF."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Étape 8",
+                "text": "Attendez que le processus de conversion soit terminé."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Étape 9",
                 "text": "Téléchargez le document PDF converti."
             }
         ]
@@ -332,16 +382,21 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 "name": "Étape 5",
-                "text": "Cliquez sur le bouton 'Convertir' pour démarrer le processus de conversion HEIF en PDF."
+                "text": "Pour éviter les marges blanches, choisissez « Identique à l'image » dans Taille de la page : chaque page prend la taille de son image."
             },
             {
                 "@type": "HowToStep",
                 "name": "Étape 6",
-                "text": "Attendez que le processus de conversion soit terminé."
+                "text": "Cliquez sur le bouton 'Convertir' pour démarrer le processus de conversion HEIF en PDF."
             },
             {
                 "@type": "HowToStep",
                 "name": "Étape 7",
+                "text": "Attendez que le processus de conversion soit terminé."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Étape 8",
                 "text": "Téléchargez le document PDF converti."
             }
         ]
@@ -375,16 +430,21 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 "name": "Étape 5",
-                "text": "Cliquez sur le bouton 'Convertir' pour démarrer le processus de conversion HEIC en PDF."
+                "text": "Pour éviter les marges blanches, choisissez « Identique à l'image » dans Taille de la page : chaque page prend la taille de son image."
             },
             {
                 "@type": "HowToStep",
                 "name": "Étape 6",
-                "text": "Attendez que le processus de conversion soit terminé."
+                "text": "Cliquez sur le bouton 'Convertir' pour démarrer le processus de conversion HEIC en PDF."
             },
             {
                 "@type": "HowToStep",
                 "name": "Étape 7",
+                "text": "Attendez que le processus de conversion soit terminé."
+            },
+            {
+                "@type": "HowToStep",
+                "name": "Étape 8",
                 "text": "Téléchargez le document PDF converti."
             }
         ]
@@ -413,16 +473,26 @@ export const howToSchemas: _howToSchemas = {
             {
                 "@type": "HowToStep",
                 name: "Étape 4",
-                text: "Lancez le processus de conversion en cliquant sur le bouton 'Convertir en PDF'."
+                text: "Si besoin, cliquez sur l'icône de rognage d'une image pour la rogner ou supprimer les bordures unies. Les utilisateurs Premium peuvent aussi détecter un document sur une photo et le redresser."
             },
             {
                 "@type": "HowToStep",
                 name: "Étape 5",
-                text: "Attendez la fin du processus de conversion."
+                text: "Pour éviter les marges blanches, choisissez « Identique à l'image » dans Taille de la page : chaque page prend la taille de son image."
             },
             {
                 "@type": "HowToStep",
                 name: "Étape 6",
+                text: "Lancez le processus de conversion en cliquant sur le bouton 'Convertir en PDF'."
+            },
+            {
+                "@type": "HowToStep",
+                name: "Étape 7",
+                text: "Attendez la fin du processus de conversion."
+            },
+            {
+                "@type": "HowToStep",
+                name: "Étape 8",
                 text: "Téléchargez le fichier PDF résultant contenant vos images."
             }
         ]

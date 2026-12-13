@@ -14,7 +14,7 @@ export const tool: _tool = {
   JPG_to_PDF: {
     title: "JPG 转 PDF",
     seoTitle: "在线将 JPG 转换为 PDF - 免费转换器",
-    description: "将 JPG 图像文件转换为 PDF 文档",
+    description: "免费在线将 JPG 转换为 PDF。裁剪图片、去除边框、让每页与图片尺寸一致，并将多个文件合并为一个 PDF。无需注册。",
     color: "#f1c40f",
     type: ".jpg",
     to: "/jpg-to-pdf",
@@ -37,7 +37,7 @@ export const tool: _tool = {
   PNG_to_PDF: {
     title: "PNG 转 PDF",
     seoTitle: "在线将 PNG 转换为 PDF - 免费转换器",
-    description: "将 PNG 图像文件转换为 PDF 文档",
+    description: "免费在线将 PNG 转换为 PDF。裁剪图片、去除边框、让每页与图片尺寸一致，并将多个文件合并为一个 PDF。无需注册。",
     color: "#3498db",
     type: ".png",
     to: "/png-to-pdf",
@@ -106,7 +106,7 @@ export const tool: _tool = {
   BMP_to_PDF: {
     title: "BMP 转 PDF",
     seoTitle: "在线将 BMP 转换为 PDF - 免费转换器",
-    description: "将 BMP 图像文件转换为 PDF 文档",
+    description: "免费在线将 BMP 转换为 PDF。裁剪图片、去除边框、让每页与图片尺寸一致，并将多个文件合并为一个 PDF。无需注册。",
     color: "#573b26",
     type: ".bmp",
     to: "/bmp-to-pdf",
@@ -152,7 +152,7 @@ export const tool: _tool = {
   WebP_to_PDF: {
     title: "WebP 转 PDF",
     seoTitle: "在线将 WebP 转换为 PDF - 免费转换器",
-    description: "将 WebP 图像文件转换为 PDF 文档",
+    description: "免费在线将 WebP 转换为 PDF。裁剪图片、去除边框、让每页与图片尺寸一致，并将多个文件合并为一个 PDF。无需注册。",
     color: "#6fc21f",
     type: ".webp",
     to: "/webp-to-pdf",
@@ -383,7 +383,7 @@ export const tool: _tool = {
   Image_to_PDF: {
     title: "图像转 PDF",
     seoTitle: "将图像转换为 PDF - 免费在线工具",
-    description: "将图像文件（JPG、PNG、BMP、TIFF、GIF、SVG、WebP、HEIF）转换为 PDF 文档",
+    description: "免费在线将图片和照片转换为 PDF。裁剪、去除边框、拉正文档照片，并让每页与图片尺寸一致。无需注册。",
     color: "#3498db",
     type: "image",
     to: "/image-to-pdf",
