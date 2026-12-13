@@ -66,67 +66,103 @@ export function rotateRect90(r: Rect): Rect {
 }
 
 /**
- * Finds plain borders (white margins, black bars, transparent edges) around
- * the picture: the rows/columns at each edge that are (almost) all the
- * colour of the corners. Returns null when there is nothing to trim.
+ * Finds a plain border (white margins, black bars, transparent edges) around
+ * the content and returns the box just outside the content, or null when
+ * there is nothing to trim.
+ *
+ * - Works on the canvas as given (the editor's full-resolution view), so thin
+ *   lines such as a 1px card outline are never averaged away.
+ * - The border colour is the colour most of the outer edge has; if no single
+ *   colour dominates the edge (a photo), nothing is trimmed.
+ * - From each side it moves inward only while a row/column is the border
+ *   colour (within a small tolerance), allowing at most 2 stray pixels, and it
+ *   keeps a 2px margin so anti-aliased edges of the content are never cut.
  */
-export function detectBorders(source: HTMLCanvasElement): Rect | null {
-  const scale = Math.min(1, 600 / Math.max(source.width, source.height));
-  const W = Math.max(1, Math.round(source.width * scale));
-  const H = Math.max(1, Math.round(source.height * scale));
-  const c = document.createElement("canvas");
-  c.width = W;
-  c.height = H;
-  const ctx = c.getContext("2d", { willReadFrequently: true })!;
-  ctx.drawImage(source, 0, 0, W, H);
-  const d = ctx.getImageData(0, 0, W, H).data;
+const TRIM_TOLERANCE = 10; // per channel, 0-255
+const TRIM_NOISE = 2; // stray pixels a border line may contain
+const TRIM_PAD = 2; // px kept around the content
+const MIN_EDGE_SHARE = 0.5; // share of the outer edge that must be the border colour
 
+export function detectBorders(source: HTMLCanvasElement): Rect | null {
+  const W = source.width;
+  const H = source.height;
+  if (W < 3 || H < 3) return null;
+  const ctx = source.getContext("2d", { willReadFrequently: true })!;
+  const d = ctx.getImageData(0, 0, W, H).data;
   const px = (x: number, y: number) => (y * W + x) * 4;
-  const corners = [px(0, 0), px(W - 1, 0), px(0, H - 1), px(W - 1, H - 1)];
-  const same = (a: number, b: number) =>
-    (d[a + 3] < 16 && d[b + 3] < 16) ||
-    (Math.abs(d[a] - d[b]) <= 28 &&
-      Math.abs(d[a + 1] - d[b + 1]) <= 28 &&
-      Math.abs(d[a + 2] - d[b + 2]) <= 28 &&
-      Math.abs(d[a + 3] - d[b + 3]) <= 28);
-  // background = the corner colour shared by most corners
-  let bg = corners[0];
-  let best = -1;
-  for (const a of corners) {
-    const n = corners.filter((b) => same(a, b)).length;
+
+  // most common colour along the outer edge (quantised so JPEG noise groups together)
+  const counts = new Map<number, { n: number; at: number }>();
+  let edgeTotal = 0;
+  const add = (x: number, y: number) => {
+    const a = px(x, y);
+    const transparent = d[a + 3] < 16;
+    const k = transparent ? -1 : ((d[a] >> 3) << 10) | ((d[a + 1] >> 3) << 5) | (d[a + 2] >> 3);
+    const e = counts.get(k);
+    if (e) e.n++;
+    else counts.set(k, { n: 1, at: a });
+    edgeTotal++;
+  };
+  for (let x = 0; x < W; x++) {
+    add(x, 0);
+    add(x, H - 1);
+  }
+  for (let y = 1; y < H - 1; y++) {
+    add(0, y);
+    add(W - 1, y);
+  }
+  let bg = 0;
+  let best = 0;
+  for (const { n, at } of counts.values()) {
     if (n > best) {
       best = n;
-      bg = a;
+      bg = at;
     }
   }
+  const br = d[bg], bgG = d[bg + 1], bb = d[bg + 2], ba = d[bg + 3];
+  const isBg = (a: number) =>
+    ba < 16
+      ? d[a + 3] < 16
+      : Math.abs(d[a] - br) <= TRIM_TOLERANCE &&
+        Math.abs(d[a + 1] - bgG) <= TRIM_TOLERANCE &&
+        Math.abs(d[a + 2] - bb) <= TRIM_TOLERANCE &&
+        Math.abs(d[a + 3] - ba) <= TRIM_TOLERANCE;
 
-  // a line is border when at most 1% of its pixels differ from the background
-  const rowIsBorder = (y: number, x0: number, x1: number) => {
+  // the edge must be mostly that one colour, else there is no plain border
+  let edgeBg = 0;
+  for (let x = 0; x < W; x++) edgeBg += +isBg(px(x, 0)) + +isBg(px(x, H - 1));
+  for (let y = 1; y < H - 1; y++) edgeBg += +isBg(px(0, y)) + +isBg(px(W - 1, y));
+  if (edgeBg < edgeTotal * MIN_EDGE_SHARE) return null;
+
+  const rowIsBorder = (y: number) => {
     let off = 0;
-    const limit = Math.max(1, (x1 - x0) * 0.01);
-    for (let x = x0; x < x1; x++) if (!same(px(x, y), bg) && ++off > limit) return false;
+    for (let x = 0; x < W; x++) if (!isBg(px(x, y)) && ++off > TRIM_NOISE) return false;
     return true;
   };
   const colIsBorder = (x: number, y0: number, y1: number) => {
     let off = 0;
-    const limit = Math.max(1, (y1 - y0) * 0.01);
-    for (let y = y0; y < y1; y++) if (!same(px(x, y), bg) && ++off > limit) return false;
+    for (let y = y0; y < y1; y++) if (!isBg(px(x, y)) && ++off > TRIM_NOISE) return false;
     return true;
   };
 
   let top = 0;
-  while (top < H && rowIsBorder(top, 0, W)) top++;
+  while (top < H && rowIsBorder(top)) top++;
+  if (top >= H) return null; // the whole image is the border colour
   let bottom = H;
-  while (bottom > top && rowIsBorder(bottom - 1, 0, W)) bottom--;
-  if (bottom - top < 2) return null;
+  while (bottom > top && rowIsBorder(bottom - 1)) bottom--;
   let left = 0;
   while (left < W && colIsBorder(left, top, bottom)) left++;
   let right = W;
   while (right > left && colIsBorder(right - 1, top, bottom)) right--;
-  if (right - left < 2) return null;
+
+  // keep a small margin so faint anti-aliased pixels at the content's edge survive
+  top = Math.max(0, top - TRIM_PAD);
+  left = Math.max(0, left - TRIM_PAD);
+  bottom = Math.min(H, bottom + TRIM_PAD);
+  right = Math.min(W, right + TRIM_PAD);
 
   const rect = { x: left / W, y: top / H, w: (right - left) / W, h: (bottom - top) / H };
-  if (rect.w < 0.05 || rect.h < 0.05 || isFullRect(rect) || rect.w * rect.h > 0.995) return null;
+  if (isFullRect(rect) || (top === 0 && left === 0 && bottom === H && right === W)) return null;
   return rect;
 }
 
