@@ -138,7 +138,9 @@ export const CropModal: React.FC<CropModalProps> = ({
   const [quad, setQuad] = useState<Pt[]>(existingQuad ? existingQuad.pts : INSET_QUAD);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
+  // an upsell line under the tools: plans for free users, a recharge for subscribers out of AI tokens
   const [upsell, setUpsell] = useState("");
+  const [upsellRecharge, setUpsellRecharge] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const lang = getLanguage();
 
@@ -205,6 +207,7 @@ export const CropModal: React.FC<CropModalProps> = ({
   const detect = useCallback(async () => {
     if (!isSubscribed) {
       setUpsell(content.detect_premium);
+      setUpsellRecharge(false);
       return;
     }
     if (!canvasRef.current || busy) return;
@@ -216,9 +219,12 @@ export const CropModal: React.FC<CropModalProps> = ({
       if (res.error === "PREMIUM_REQUIRED") {
         setNote("");
         setUpsell(content.detect_premium);
+        setUpsellRecharge(false);
       } else if (res.error === "INSUFFICIENT_TOKENS") {
         setNote("");
-        setUpsell(content.no_tokens);
+        const short = Math.max(1, (res.required || 0) - (res.available || 0));
+        setUpsell(content.no_tokens.replace("{n}", short.toLocaleString()));
+        setUpsellRecharge(true);
       } else {
         setNote(content.detect_failed);
       }
@@ -234,7 +240,10 @@ export const CropModal: React.FC<CropModalProps> = ({
 
   const applyAll = () => {
     if (isSubscribed) save(allKeys);
-    else setUpsell(content.premium_hint);
+    else {
+      setUpsell(content.premium_hint);
+      setUpsellRecharge(false);
+    }
   };
 
   const btn =
@@ -331,10 +340,10 @@ export const CropModal: React.FC<CropModalProps> = ({
           <div className="mx-4 mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
             <span>{upsell}</span>
             <a
-              href={`${lang && lang !== "en" ? `/${lang}` : ""}/pricing/`}
+              href={`${lang && lang !== "en" ? `/${lang}` : ""}${upsellRecharge ? "/recharge/ai-tokens" : "/pricing/"}`}
               className="font-semibold underline"
             >
-              {content.view_plans}
+              {upsellRecharge ? content.recharge_link : content.view_plans}
             </a>
           </div>
         )}

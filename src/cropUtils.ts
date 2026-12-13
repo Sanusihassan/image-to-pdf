@@ -205,7 +205,10 @@ export function warpQuad(src: HTMLCanvasElement, quad: Pt[], maxSide = 500): HTM
 /** Asks the API for the page's corners in the given (already rotated) picture. Premium only. */
 export async function detectDocument(
   canvas: HTMLCanvasElement
-): Promise<{ found: boolean; corners: Pt[]; tokensCharged?: number } | { error: string }> {
+): Promise<
+  | { found: boolean; corners: Pt[]; tokensCharged?: number }
+  | { error: string; required?: number; available?: number }
+> {
   const scale = Math.min(1, 1200 / Math.max(canvas.width, canvas.height));
   const small = document.createElement("canvas");
   small.width = Math.round(canvas.width * scale);
@@ -222,7 +225,8 @@ export async function detectDocument(
   try {
     const res = await fetch(url, { method: "POST", body: form, credentials: "include" });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) return { error: data.errcode || String(res.status) };
+    if (!res.ok)
+      return { error: data.errcode || String(res.status), required: data.required, available: data.available };
     return { found: !!data.found, corners: data.corners, tokensCharged: data._usage?.tokensCharged };
   } catch {
     return { error: "NETWORK" };

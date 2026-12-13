@@ -542,7 +542,8 @@ export const edit_page = {
     detect_premium: "Automatic document detection is a premium feature.",
     detect_failed: "Detection failed. Please try again.",
     rect_mode: "Rectangle crop",
-    no_tokens: "You don't have enough AI tokens for document detection.",
+    no_tokens: "Not enough AI tokens: you need about {n} more.",
+    recharge_link: "Recharge AI tokens",
     tokens_used: "{n} AI tokens used.",
   },
   imageToPDFOptionsContent: {

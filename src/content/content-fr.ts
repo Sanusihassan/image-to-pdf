@@ -850,7 +850,8 @@ export const edit_page: _edit_page = {
     detect_premium: "La détection automatique des documents est une fonction premium.",
     detect_failed: "La détection a échoué. Veuillez réessayer.",
     rect_mode: "Rognage rectangulaire",
-    no_tokens: "Vous n'avez pas assez de jetons IA pour détecter le document.",
+    no_tokens: "Jetons IA insuffisants : il vous en faut environ {n} de plus.",
+    recharge_link: "Recharger les jetons IA",
     tokens_used: "{n} jetons IA utilisés.",
   },
   imageToPDFOptionsContent: {
