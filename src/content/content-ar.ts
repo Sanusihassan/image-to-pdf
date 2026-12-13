@@ -839,6 +839,12 @@ export const edit_page: _edit_page = {
     premium_hint: "تطبيق القص نفسه على كل الصور ميزة مميزة.",
     no_border: "لم يتم العثور على حواف لإزالتها.",
     view_plans: "عرض الخطط",
+    detect: "اكتشاف المستند تلقائيًا",
+    detecting: "جارٍ الاكتشاف...",
+    not_found: "لم يتم العثور على صفحة. اسحب الزوايا إلى حواف الصفحة.",
+    detect_premium: "الاكتشاف التلقائي للمستندات ميزة مميزة.",
+    detect_failed: "فشل الاكتشاف. يرجى المحاولة مرة أخرى.",
+    rect_mode: "قص مستطيل",
   },
   imageToPDFOptionsContent: {
     page_orientation: "اتجاه الصفحة",

@@ -491,6 +491,12 @@ export const edit_page: _edit_page = {
     premium_hint: "Aplicar un recorte a todas las imágenes es una función premium.",
     no_border: "No se encontraron bordes para quitar.",
     view_plans: "Ver planes",
+    detect: "Detectar documento",
+    detecting: "Detectando...",
+    not_found: "No se encontró ninguna página. Arrastra las esquinas sobre la página.",
+    detect_premium: "La detección automática de documentos es una función premium.",
+    detect_failed: "La detección falló. Inténtalo de nuevo.",
+    rect_mode: "Recorte rectangular",
   },
   imageToPDFOptionsContent: {
     page_orientation: "Orientación de página",

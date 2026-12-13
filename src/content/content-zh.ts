@@ -835,6 +835,12 @@ export const edit_page: _edit_page = {
     premium_hint: "将同一裁剪应用到所有图片是高级功能。",
     no_border: "未找到可去除的边框。",
     view_plans: "查看方案",
+    detect: "自动检测文档",
+    detecting: "正在检测...",
+    not_found: "未找到页面。请将角点拖到页面边缘。",
+    detect_premium: "自动检测文档是高级功能。",
+    detect_failed: "检测失败，请重试。",
+    rect_mode: "矩形裁剪",
   },
   imageToPDFOptionsContent: {
     page_orientation: "页面方向",

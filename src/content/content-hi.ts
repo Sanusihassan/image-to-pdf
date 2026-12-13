@@ -833,6 +833,12 @@ export const edit_page: _edit_page = {
     premium_hint: "एक ही क्रॉप सभी इमेज पर लागू करना प्रीमियम फ़ीचर है।",
     no_border: "हटाने के लिए कोई किनारा नहीं मिला।",
     view_plans: "प्लान देखें",
+    detect: "दस्तावेज़ अपने-आप पहचानें",
+    detecting: "पहचान हो रही है...",
+    not_found: "कोई पेज नहीं मिला। कोनों को पेज पर खींचें।",
+    detect_premium: "दस्तावेज़ की अपने-आप पहचान प्रीमियम फ़ीचर है।",
+    detect_failed: "पहचान विफल रही। कृपया फिर से कोशिश करें।",
+    rect_mode: "आयताकार क्रॉप",
   },
   imageToPDFOptionsContent: {
     page_orientation: "पृष्ठ अभिविन्यास",

@@ -5,7 +5,7 @@ import type { errors as _ } from "../../src/content";
 import { useDispatch, useSelector } from "react-redux";
 import { useFileStore } from "../../src/file-store";
 import { sanitizeKey } from "../../src/utils";
-import { cropKey, rotateRect90 } from "../../src/cropUtils";
+import { cropKey, rotatePts90, rotateRect90 } from "../../src/cropUtils";
 import { setField, type ToolState } from "../../src/store";
 import type { SetStateAction, Dispatch } from "react";
 import { useState } from "react";
@@ -38,13 +38,19 @@ export const ActionDiv = ({
     (state: { tool: ToolState }) => state.tool.rotations
   );
   const crops = useSelector((state: { tool: ToolState }) => state.tool.crops);
+  const quads = useSelector((state: { tool: ToolState }) => state.tool.quads);
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     const newFiles = files.filter((file) => file.name !== fileName);
     setFiles(newFiles);
     const ck = cropKey(fileName, sanitizeKey);
-    if (crops.some((c) => c.k === ck)) {
-      dispatch(setField({ crops: crops.filter((c) => c.k !== ck) }));
+    if (crops.some((c) => c.k === ck) || quads.some((q) => q.k === ck)) {
+      dispatch(
+        setField({
+          crops: crops.filter((c) => c.k !== ck),
+          quads: quads.filter((q) => q.k !== ck),
+        })
+      );
     }
   };
 
@@ -71,6 +77,17 @@ export const ActionDiv = ({
           crops: [
             ...crops.filter((c) => c.k !== ck),
             { k: ck, ...rotateRect90(crop) },
+          ],
+        })
+      );
+    }
+    const quad = quads.find((q) => q.k === ck);
+    if (quad) {
+      dispatch(
+        setField({
+          quads: [
+            ...quads.filter((q) => q.k !== ck),
+            { k: ck, pts: rotatePts90(quad.pts) },
           ],
         })
       );

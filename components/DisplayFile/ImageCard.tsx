@@ -17,6 +17,7 @@ import {
   cropKey,
   loadImage,
   renderRotated,
+  warpQuad,
 } from "../../src/cropUtils";
 import type { ToolState, ImageToPDFSettings } from "../../src/store";
 
@@ -132,6 +133,9 @@ const ImageCard: React.FC<ImageCardProps> = ({
   const crop = useSelector((state: { tool: ToolState }) =>
     state.tool.crops?.find((c) => c.k === ownCropKey) || null
   );
+  const quad = useSelector((state: { tool: ToolState }) =>
+    state.tool.quads?.find((q) => q.k === ownCropKey) || null
+  );
   const allCropKeys = useMemo(
     () => files.filter((f) => CROPPABLE.test(f.name)).map((f) => cropKey(f.name, sanitizeKey)),
     [files]
@@ -141,7 +145,7 @@ const ImageCard: React.FC<ImageCardProps> = ({
   const [croppedUrl, setCroppedUrl] = useState("");
   const [croppedRatio, setCroppedRatio] = useState<number | null>(null);
   useEffect(() => {
-    if (!crop || !imageUrl) {
+    if ((!crop && !quad) || !imageUrl) {
       setCroppedUrl("");
       setCroppedRatio(null);
       return;
@@ -149,14 +153,15 @@ const ImageCard: React.FC<ImageCardProps> = ({
     let alive = true;
     loadImage(imageUrl).then((img) => {
       if (!alive) return;
-      const out = cropCanvas(renderRotated(img, rotation?.r || 0, 800), crop);
+      const view = renderRotated(img, rotation?.r || 0, 800);
+      const out = quad ? warpQuad(view, quad.pts, 500) : cropCanvas(view, crop!);
       setCroppedRatio(out.width / out.height);
       setCroppedUrl(out.toDataURL("image/jpeg", 0.85));
     });
     return () => {
       alive = false;
     };
-  }, [crop, imageUrl, rotation]);
+  }, [crop, quad, imageUrl, rotation]);
 
   // Calculate page preview styles based on settings
   const pagePreview = useMemo(() => {
@@ -211,7 +216,7 @@ const ImageCard: React.FC<ImageCardProps> = ({
         fileName={file.name}
         onCrop={canCrop ? () => setCropOpen(true) : undefined}
         cropLabel={cropContent?.crop}
-        cropped={!!crop}
+        cropped={!!crop || !!quad}
       />
       {cropOpen && cropContent && (
         <CropModal

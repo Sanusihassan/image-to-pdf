@@ -70,6 +70,12 @@ export interface CropRect {
   h: number;
 }
 
+/** A page found by document detection: corners tl, tr, br, bl as fractions of the rotated image */
+export interface QuadCrop {
+  k: string;
+  pts: [number, number][];
+}
+
 export interface ImageToPDFSettings {
   pageOrientation: "portrait" | "landscape";
   pageSize: pageSizeType;
@@ -77,6 +83,7 @@ export interface ImageToPDFSettings {
   mergeAll: boolean;
   /** only sent with the request; the editable copy lives in ToolState.crops */
   crops?: CropRect[];
+  quads?: QuadCrop[];
 }
 
 export interface PDFToImageSettings {
@@ -108,6 +115,8 @@ export interface ToolState {
   rotations: { k: string; r: number }[];
   /** Image crops, as fractions (0-1) of the rotated image */
   crops: CropRect[];
+  /** Straightened documents (premium), same key and space as crops */
+  quads: QuadCrop[];
   passwords: { k: string; p: string }[];
   subscriptionStatus: boolean | null;
   isAdBlocked: boolean;
@@ -129,6 +138,7 @@ const initialState: ToolState = {
   limitationMsg: "",
   rotations: [],
   crops: [],
+  quads: [],
   passwords: [],
   subscriptionStatus: null,
   isAdBlocked: false,

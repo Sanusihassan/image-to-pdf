@@ -844,6 +844,12 @@ export const edit_page: _edit_page = {
     premium_hint: "Appliquer un même recadrage à toutes les images est une fonction premium.",
     no_border: "Aucune bordure à supprimer.",
     view_plans: "Voir les offres",
+    detect: "Détecter le document",
+    detecting: "Détection...",
+    not_found: "Aucune page trouvée. Faites glisser les coins sur la page.",
+    detect_premium: "La détection automatique des documents est une fonction premium.",
+    detect_failed: "La détection a échoué. Veuillez réessayer.",
+    rect_mode: "Rognage rectangulaire",
   },
   imageToPDFOptionsContent: {
     page_orientation: "Orientation de la page",

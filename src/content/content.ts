@@ -536,6 +536,12 @@ export const edit_page = {
     premium_hint: "Applying one crop to all images is a premium feature.",
     no_border: "No borders found to trim.",
     view_plans: "View plans",
+    detect: "Auto-detect document",
+    detecting: "Detecting...",
+    not_found: "No page found. Drag the corners onto the page.",
+    detect_premium: "Automatic document detection is a premium feature.",
+    detect_failed: "Detection failed. Please try again.",
+    rect_mode: "Rectangle crop",
   },
   imageToPDFOptionsContent: {
     page_orientation: "Page Orientation",
