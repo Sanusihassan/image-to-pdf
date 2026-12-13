@@ -827,6 +827,8 @@ export const edit_page: _edit_page = {
     portrait: "पोर्ट्रेट",
     landscape: "लैंडस्केप",
     page_size: "पृष्ठ का आकार",
+    page_size_fit: "इमेज जितना",
+    page_size_fit_hint: "हर पेज अपनी इमेज के आकार का होता है, इसलिए आसपास कोई खाली जगह नहीं रहती।",
     margins: "मार्जिन",
     margins_none: "कोई नहीं",
     margins_small: "छोटा",

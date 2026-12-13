@@ -44,6 +44,7 @@ export const DEFAULT_PAGE_DELAY = 0.5;
 
 // ============ OTHER TYPES ============
 export type pageSizeType =
+  | "fit"
   | "a0paper"
   | "a1paper"
   | "a2paper"

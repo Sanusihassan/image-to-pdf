@@ -530,6 +530,8 @@ export const edit_page = {
     portrait: "Portrait",
     landscape: "Landscape",
     page_size: "Page Size",
+    page_size_fit: "Same as image",
+    page_size_fit_hint: "Each page takes the size of its image, so there's no white space around it.",
     margins: "Margins",
     margins_none: "None",
     margins_small: "Small",

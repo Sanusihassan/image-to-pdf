@@ -829,6 +829,8 @@ export const edit_page: _edit_page = {
     portrait: "纵向",
     landscape: "横向",
     page_size: "页面大小",
+    page_size_fit: "与图片相同",
+    page_size_fit_hint: "每页与其图片大小一致，周围不会留白。",
     margins: "边距",
     margins_none: "无",
     margins_small: "小",

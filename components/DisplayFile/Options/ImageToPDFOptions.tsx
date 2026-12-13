@@ -116,13 +116,21 @@ export const ImageToPDFOptions = ({
 
   if (!settings) return null;
 
-  const selectedPageSize = PAGE_SIZES.find(
+  // "Same as image": every page takes its image's size (no white bands)
+  const pageSizes: PageSizeOption[] = [
+    { value: "fit", label: content.page_size_fit },
+    ...PAGE_SIZES,
+  ];
+  const isFit = settings.pageSize === "fit";
+
+  const selectedPageSize = pageSizes.find(
     (s) => s.value === settings.pageSize
   );
 
   return (
     <div className="w-full max-w-md mx-auto p-6 bg-white rounded-xl shadow-sm border border-gray-100">
-      {/* Page Orientation */}
+      {/* Page Orientation (each page follows its image when the size is "Same as image") */}
+      {!isFit && (
       <section className="mb-6">
         <h3 className="text-sm font-semibold text-gray-700 mb-3">
           {content.page_orientation}
@@ -181,6 +189,7 @@ export const ImageToPDFOptions = ({
           ))}
         </div>
       </section>
+      )}
 
       {/* Page Size */}
       <section className="mb-6">
@@ -189,7 +198,7 @@ export const ImageToPDFOptions = ({
         </h3>
         <Select<PageSizeOption>
           instanceId="image-to-pdf-page-size"
-          options={PAGE_SIZES}
+          options={pageSizes}
           value={selectedPageSize}
           onChange={(option) => {
             if (option) {
@@ -200,6 +209,11 @@ export const ImageToPDFOptions = ({
           isSearchable={false}
           className="custom-select"
         />
+        {isFit && (
+          <p className="mt-2 text-xs leading-5 text-gray-500">
+            {content.page_size_fit_hint}
+          </p>
+        )}
       </section>
 
       {/* Margins */}

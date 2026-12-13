@@ -485,6 +485,8 @@ export const edit_page: _edit_page = {
     portrait: "Vertical",
     landscape: "Horizontal",
     page_size: "Tamaño de página",
+    page_size_fit: "Igual que la imagen",
+    page_size_fit_hint: "Cada página toma el tamaño de su imagen, sin espacio en blanco alrededor.",
     margins: "Márgenes",
     margins_none: "Ninguno",
     margins_small: "Pequeño",

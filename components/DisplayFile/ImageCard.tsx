@@ -60,6 +60,8 @@ const ImageCard: React.FC<ImageCardProps> = ({
 }) => {
   const [showLoader, setShowLoader] = useState(true);
   const [showImg, setShowImg] = useState(false);
+  // width / height of the loaded image, for the "Same as image" page size
+  const [imgRatio, setImgRatio] = useState<number | null>(null);
   const [imageUrl, setImageUrl] = useState("");
   const [tooltipSize, setToolTipSize] = useState("");
   const dispatch = useDispatch();
@@ -123,17 +125,24 @@ const ImageCard: React.FC<ImageCardProps> = ({
       };
     }
 
+    const margin = MARGIN_VALUES[settings.margins];
+
+    // "Same as image": the page has the (rotated) image's own shape
+    if (settings.pageSize === "fit") {
+      const turned = rotation?.r === 90 || rotation?.r === 270;
+      const ratio = imgRatio ? (turned ? 1 / imgRatio : imgRatio) : 210 / 297;
+      return { aspectRatio: ratio, margin, isLandscape: ratio > 1, sizeLabel: "" };
+    }
+
+    // PAGE_ASPECT_RATIOS are height / width; CSS aspect-ratio is width / height
     const baseRatio =
       PAGE_ASPECT_RATIOS[settings.pageSize] || PAGE_ASPECT_RATIOS.a4paper;
     const isLandscape = settings.pageOrientation === "landscape";
-
-    // For landscape, invert the aspect ratio
-    const aspectRatio = isLandscape ? 1 / baseRatio : baseRatio;
-    const margin = MARGIN_VALUES[settings.margins];
+    const aspectRatio = isLandscape ? baseRatio : 1 / baseRatio;
     const sizeLabel = settings.pageSize.replace("paper", "").toUpperCase();
 
     return { aspectRatio, margin, isLandscape, sizeLabel };
-  }, [settings]);
+  }, [settings, imgRatio, rotation]);
 
   const imageTransform = useMemo(() => {
     if (!rotation) return undefined;
@@ -186,7 +195,9 @@ const ImageCard: React.FC<ImageCardProps> = ({
               draggable={false}
               style={{ transform: imageTransform }}
               onError={() => setShowImg(false)}
-              onLoad={() => {
+              onLoad={(e) => {
+                const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
+                if (w && h) setImgRatio(w / h);
                 setShowLoader(false);
                 setShowImg(true);
               }}
@@ -200,7 +211,7 @@ const ImageCard: React.FC<ImageCardProps> = ({
 
       {/* Settings indicator */}
       <div className="settings-indicator">
-        <span className="size-label">{pagePreview.sizeLabel}</span>
+        {pagePreview.sizeLabel && <span className="size-label">{pagePreview.sizeLabel}</span>}
         <span className="orientation-icon">
           {pagePreview.isLandscape ? "⇔" : "⇕"}
         </span>

@@ -833,6 +833,8 @@ export const edit_page: _edit_page = {
     portrait: "عمودي",
     landscape: "أفقي",
     page_size: "حجم الصفحة",
+    page_size_fit: "نفس حجم الصورة",
+    page_size_fit_hint: "تأخذ كل صفحة حجم صورتها، فلا تظهر مساحة بيضاء حولها.",
     margins: "الهوامش",
     margins_none: "بدون",
     margins_small: "صغير",
